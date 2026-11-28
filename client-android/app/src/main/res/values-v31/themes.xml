@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.ChatKu.Splash" parent="Theme.ChatKu">
-        <item name="android:windowBackground">@drawable/bg_splash</item>
-        <item name="android:windowSplashScreenBackground">#3A22A8</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_logo_mark</item>
-    </style>
-</resources>

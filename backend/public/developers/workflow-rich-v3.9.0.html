@@ -1,8 +1,0 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RKA Workflow Rich Types v3.9.0</title><body><main><h1>Workflow Rich Types — v3.9.0</h1><p>Delapan tipe pesan tambahan untuk bot modular dan pengalaman interaktif. Payload hanya disimpan/render; pesan tidak menjalankan kode, skrip, shell, atau workflow secara otomatis.</p><h2>Types</h2><ul><li><code>bot_workflow_card</code>: steps dengan id, label, status.</li><li><code>approval_request</code>: judul, detail, 2–4 pilihan.</li><li><code>approval_response</code>: requestMessageId dan choiceId.</li><li><code>workflow_step_update</code>: workflowId, stepId, status.</li><li><code>code_diff_card</code>: display-only diff maksimal 12 KB.</li><li><code>voice_transcription_card</code>: transcript serta segmen timestamp.</li><li><code>collaborative_canvas_snapshot</code>: maksimal 100 elemen text/shape/stroke/image_ref.</li><li><code>automation_recipe_card</code>: trigger deskriptif dan 1–10 langkah.</li></ul><h2>SDK</h2><pre>ctx.replyWithBotWorkflowCard(payload)
-ctx.replyWithApprovalRequest(payload)
-ctx.replyWithApprovalResponse(payload)
-ctx.replyWithWorkflowStepUpdate(payload)
-ctx.replyWithCodeDiffCard(payload)
-ctx.replyWithVoiceTranscriptionCard(payload)
-ctx.replyWithCollaborativeCanvasSnapshot(payload)
-ctx.replyWithAutomationRecipeCard(payload)</pre><p>Persetujuan hanya pesan interaktif; aplikasi harus memverifikasi role, target, dan status server sebelum melakukan tindakan. Canvas tidak menerima executable markup. Automation recipe adalah display-only specification.</p></main></body></html>

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_chats" android:icon="@drawable/nav_chat" android:title="Obrolan" />
-    <item android:id="@+id/nav_status" android:icon="@drawable/nav_status" android:title="Status" />
-    <item android:id="@+id/nav_channels" android:icon="@drawable/nav_channel" android:title="Saluran" />
-    <item android:id="@+id/nav_contacts" android:icon="@drawable/nav_people" android:title="Kontak" />
-    <item android:id="@+id/nav_settings" android:icon="@drawable/nav_set" android:title="Setelan" />
-</menu>

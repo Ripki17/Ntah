@@ -1,7 +1,0 @@
-node_modules/
-.env
-data/rka-bot-token.enc
-data/rka-offset.json
-data/runtime-state.json
-data/*.tmp
-*.log
