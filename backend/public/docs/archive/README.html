@@ -1,0 +1,33 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>README · R,K,A CHAT</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">RELEASE DOCUMENTATION · v3.3.0</div><h1>README</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v3.3.0</h1>
+<p>Release source untuk backend v3.3.0, Android Client source v3.3.0, Admin Console source v2.6.4, dan HAWIYA Native Bot v1.3.0.</p>
+<h2>Pembaruan utama</h2>
+<ul>
+<li>Media REST memakai client HTTP dengan batas connect/read/write/call timeout; upload resumable 2 MiB mendukung retry idempotent, progress, retry manual, dan lazy download.</li>
+<li>Pengaturan unduh otomatis Wi-Fi/data seluler serta pratinjau tautan tersedia per akun.</li>
+<li>Reaksi pesan dapat memakai emoji dari keyboard perangkat selain reaksi cepat.</li>
+<li>Profil kontak/grup diperbarui dengan cover dan avatar overlap, galeri media grid, tindakan suara/video, bagikan, serta pintasan layar utama.</li>
+<li>Panggilan 1:1 memakai layout baru; chat grup memiliki tombol masuk panggilan audio/video melalui group-call runtime.</li>
+<li>Mini-app <code>html_app</code> memungkinkan game/experience HTML offline dengan sandbox tanpa jaringan, iframe, form, plugin, atau external navigation.</li>
+<li>Backend registry dan HAWIYA adapter selaras pada 80 tipe pesan publik yang dapat dikirim. Dari 136 tipe schema, 38 tetap schema-only, 17 internal, dan 1 server-only.</li>
+<li>Assistant bawaan dapat merotasi provider teks Gemini, Unlimited AI, Claude, dan PublicAI. FluxAI serta OCR tetap fungsi tersendiri.</li>
+<li>Developer portal di <code>/developers/</code> dan dokumentasi API/schema menyediakan link dan contoh request HTML.</li>
+<li>Database JSON dan media backup sebelumnya tetap disertakan di <code>backend/data</code>.</li>
+</ul>
+<h2>Versi komponen</h2>
+<ul>
+<li>Backend: 3.3.0</li>
+<li>Android Client source: versionCode 330 / versionName 3.3.0</li>
+<li>Admin Console source: versionCode 264 / versionName 2.6.4</li>
+<li>HAWIYA Native: 1.3.0</li>
+</ul>
+<h2>Validasi</h2>
+<ul>
+<li>Backend syntax check: pass.</li>
+<li>Backend unit tests: 152/152 pass.</li>
+<li>HAWIYA syntax check: pass.</li>
+<li>HAWIYA tests: 22/22 pass.</li>
+<li>Android XML parse: 163/163 pass.</li>
+<li>Android Gradle compile belum selesai karena Gradle 8.13 perlu diunduh dari <code>services.gradle.org</code>, yang tidak dapat di-resolve dari lingkungan build ini. Tidak ada APK baru yang diklaim.</li>
+<li>Live deployment, perangkat Android fisik, dan uptime provider AI pihak ketiga belum diuji.</li>
+</ul>
+<p>Lihat <code>BUILD-VALIDATION-v3.3.0.md</code>, <code>RELEASE-NOTES-v3.3.0.md</code>, dan <code>DEPLOY-QUICKSTART-v3.3.0.md</code>.</p></article></main></body></html>

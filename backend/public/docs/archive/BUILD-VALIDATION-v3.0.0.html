@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v3.0.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v3.0.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Build validation v3.0.0</h1>
+<h2>Passed</h2>
+<ul>
+<li><code>cd backend &amp;&amp; npm run check</code></li>
+<li><code>cd backend &amp;&amp; npm run test:unit</code> — 129 passed, 0 failed.</li>
+<li><code>cd hawiya-native &amp;&amp; npm run check</code></li>
+<li><code>cd hawiya-native &amp;&amp; npm test</code> — 10 passed, 0 failed.</li>
+<li>XML parse for all 145 Android XML files — 0 parse errors.</li>
+<li><code>node --check</code> for Web app and backend/integration JavaScript is included in backend checks.</li>
+<li>Release ZIP integrity (<code>unzip -t</code>) and SHA-256 verification passed.</li>
+</ul>
+<h2>Blocked / not executed</h2>
+<ul>
+<li><code>./gradlew :app:compileReleaseKotlin --no-daemon --stacktrace</code> was attempted. Gradle wrapper needed Gradle 8.13 from <code>services.gradle.org</code>, but DNS lookup failed with <code>java.net.UnknownHostException</code>. The task stopped before Android project configuration; Kotlin compilation is therefore unverified and no APK was created.</li>
+<li><code>backend/tests/native-integration.mjs</code> syntax is checked, but its live two-account test needs a staging URL and credentials and was not executed.</li>
+<li>FCM actual delivery, Android document viewer, LiveKit/ TURN media paths, GIF provider and speech-transcription provider were not tested against production services.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

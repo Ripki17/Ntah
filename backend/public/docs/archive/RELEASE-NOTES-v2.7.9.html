@@ -1,0 +1,33 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.7.9 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.7.9</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.7.9 — Runtime Implementation Pass</h1>
+<p>This release makes targeted runtime changes on top of v2.7.8. It does not mark every WAProto/RKA schema entry as a public or complete feature.</p>
+<h2>Implemented in source</h2>
+<ul>
+<li>Typing and presence: shared visibility policy, sender/recipient typing preferences, throttling, Web Socket.IO presence integration, native privacy settings, Android preference controls, and immediate handling of <code>typing:false</code>.</li>
+<li>Stories/statuses: <code>everyone</code>, <code>contacts</code>, <code>selected</code>, and <code>only_me</code> audience enforcement in the shared policy; native status posting persists audience; story media can be image/video; views and likes notify the owner; story replies create a real <code>story_reply</code> message on the shared conversation timeline. Android and Web composer/settings can set common audience modes.</li>
+<li>Pin/star: server-side direct/group permission checks, pinned state in message/conversation responses, Web events and Android message persistence/sync; Web star/unstar now toggles against the per-account starred list and follows native state events.</li>
+<li>Community/workspaces: approval-based membership requests, manager-only request review and member removal, role hierarchy checks, audit events, and socket-room revocation.</li>
+<li>Push: persistent queue in the existing database state, scheduled worker, FCM HTTP v1 provider adapter, exponential bounded retry, disabled-category filtering, current-preference recheck, invalid/revoked token cleanup, account-deletion queue cleanup, per-account notification settings in Android and Web.</li>
+<li>Calls: REST/Web and native ICE configuration use the same tested helper; TURN credentials are short-lived and HMAC-derived from <code>TURN_SHARED_SECRET</code> (minimum 32 characters), with no static TURN password fallback; Android caller attempts up to two ICE restarts; Web LiveKit UI reports reconnect/reconnected events.</li>
+</ul>
+<h2>Configuration notes</h2>
+<ul>
+<li>FCM requires <code>FCM_SERVICE_ACCOUNT_FILE</code> pointing to a Firebase service-account JSON file and a valid Firebase project ID (or service-account project metadata). No real FCM delivery was possible in this environment.</li>
+<li>TURN requires <code>TURN_URLS</code> and <code>TURN_SHARED_SECRET</code> (at least 32 characters). TURN still needs a correctly configured and reachable TURN server/firewall. Static TURN username/password fallback is intentionally not advertised to clients.</li>
+<li>The FCM queue is persisted in the application's existing database state. Monitor dead jobs and provider errors after deployment; do not interpret <code>queued</code> as provider delivery success.</li>
+</ul>
+<h2>Verification</h2>
+<ul>
+<li><code>npm run check</code>: passed.</li>
+<li><code>npm run test:unit</code>: 80/80 passed, including push queue/retry/cleanup and ICE credential tests.</li>
+<li>Android Gradle/Kotlin build: not verified. Gradle 8.13 wrapper could not download because <code>services.gradle.org</code> was unresolved in this runtime.</li>
+<li>Two-account Android–Web staging: not run; no staging endpoint or device pair was provided to this environment.</li>
+</ul>
+<h2>Remaining production blockers</h2>
+<ul>
+<li>WebRTC media quality, ICE/TURN reachability, reconnect behavior, permissions, and cross-network/device matrix still require live staging tests.</li>
+<li>E2EE remains envelope/device-bundle scaffolding only. A vetted, interoperable cryptographic protocol/library integration, key lifecycle, multi-device identity, recovery UX, and independent security audit are still required. Do not label the current app end-to-end encrypted.</li>
+<li>Payment remains message/order/invoice data only. There is no connected payment processor, settlement, signed webhook workflow, or transaction reconciliation.</li>
+<li>Full production push delivery requires Firebase credentials, Android Firebase configuration, device permission checks, and observed delivery metrics.</li>
+<li>The full Proto catalog still requires per-family runtime ownership, tests, and device parity. Internal receipts, sync cursors, key distribution, and call signaling remain internal protocol events, not public message bubbles.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

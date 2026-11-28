@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.6.5 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.6.5</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.6.5 — Sticker Reactions (Web)</h1>
+<h2>Added</h2>
+<ul>
+<li>Web Client can add sticker reactions to messages from the user's own sticker packs.</li>
+<li>A message can receive up to 20 sticker reactions. Repeated stickers are allowed.</li>
+<li>Users can remove only their own sticker reaction by selecting it.</li>
+<li>Sticker reactions are broadcast through the existing <code>message:reactions</code> event and persisted with the message.</li>
+<li>Existing emoji reactions remain independent and no longer overwrite sticker reactions.</li>
+<li>View-once and deleted messages reject sticker reactions.</li>
+<li>Android native protocol deliberately omits sticker reactions from its legacy emoji-only reaction map; Android still supports existing emoji reactions.</li>
+</ul>
+<h2>Validation</h2>
+<ul>
+<li><code>npm run check</code>: passed.</li>
+<li><code>npm run test:unit</code>: 30/30 passed.</li>
+<li>Browser/device integration and Android APK build: not run in this environment.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

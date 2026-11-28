@@ -1,0 +1,16 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.6.4 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.6.4</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.6.4 — Group capacity update</h1>
+<h2>Implemented</h2>
+<ul>
+<li>Raised the group membership ceiling to 1,500 accounts, following the larger-group feature reported by WABetaInfo for WhatsApp Android and iOS (Nov 19, 2026).</li>
+<li>Applied the same limit to REST group creation, REST member additions, native WebSocket group creation, and native WebSocket member additions.</li>
+<li>Group invite joins now reject new members when the group is already full.</li>
+<li>Member-add operations reject an entire request if it would exceed the limit and return the remaining slot count on REST.</li>
+<li>Android app version metadata bumped to <code>versionCode 264</code> / <code>versionName 2.6.4</code>; backend package version bumped to 2.6.4.</li>
+</ul>
+<h2>Not included in this revision</h2>
+<ul>
+<li>Dual-camera capture (latest Android item dated Nov 24, 2026): requires CameraX multi-camera capability checks and real-device validation; not represented as implemented.</li>
+<li>Sticker-image reactions, synchronized chat themes, WhatsApp-hosted encrypted backup, and Zaps/Instants remain roadmap items.</li>
+<li>This group limit does not guarantee performance at 1,500 members. Load testing, pagination, notification fan-out, and database scaling are still required before production use at that scale.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,104 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATUS v3.0.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STATUS v3.0.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Status implementasi v3.0.0</h1>
+<h2>Sudah tersedia pada source</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Hasil source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Scheduled/recurring messages</td>
+  <td>Daily/weekly/monthly; bounded interval, count, dan horizon; menggunakan scheduler persisten</td>
+</tr>
+<tr>
+  <td>Edit history</td>
+  <td>REST + native; maksimal 20 revisi; tidak menyimpan pesan encrypted/view-once</td>
+</tr>
+<tr>
+  <td>Multi-pin</td>
+  <td>API multi-pin dan UI daftar pin; izin grup owner/admin</td>
+</tr>
+<tr>
+  <td>Chat folders/unread</td>
+  <td>Preferensi server, filter dan folder Android/Web</td>
+</tr>
+<tr>
+  <td>Forward privacy</td>
+  <td>attributed/copy, caption consent; view-once ditolak</td>
+</tr>
+<tr>
+  <td>Synced drafts</td>
+  <td>Server-backed drafts dari fondasi v2.8.3</td>
+</tr>
+<tr>
+  <td>Voice transcription</td>
+  <td>Manual + provider otomatis opsional; endpoint hanya untuk audio normal yang dapat diakses</td>
+</tr>
+<tr>
+  <td>Public profile</td>
+  <td>Unique normalized <code>@handle</code> dan visibilitas profil</td>
+</tr>
+<tr>
+  <td>Mutual graph</td>
+  <td>Mutual groups/contacts dengan kontrol visibilitas</td>
+</tr>
+<tr>
+  <td>Channel discovery</td>
+  <td>Hanya kanal publik, join tetap melewati membership flow</td>
+</tr>
+<tr>
+  <td>Events</td>
+  <td>Public/workspace/conversation event dan RSVP dengan cek keanggotaan/izin</td>
+</tr>
+<tr>
+  <td>Live audio room</td>
+  <td>Memakai LiveKit workspace Stage/group voice yang sudah ada</td>
+</tr>
+<tr>
+  <td>Sticker creator/packs</td>
+  <td>WebP 512×512, create/discover/install, akses media pack, pemilih stiker chat Android/Web</td>
+</tr>
+<tr>
+  <td>GIF search</td>
+  <td>Tenor adapter; perlu API key</td>
+</tr>
+<tr>
+  <td>GIF maker</td>
+  <td>FFmpeg server endpoint, maksimal 12 detik</td>
+</tr>
+<tr>
+  <td>Video/audio trim</td>
+  <td>FFmpeg server endpoints; video &lt;=60 detik, audio &lt;=600 detik</td>
+</tr>
+<tr>
+  <td>Album management</td>
+  <td>API 1–10 item dan UI sender-side</td>
+</tr>
+<tr>
+  <td>Document preview/versioning</td>
+  <td>Metadata/preview format yang didukung, version records, Android external viewer</td>
+</tr>
+</tbody>
+</table>
+<h2>Perlu konfigurasi eksternal</h2>
+<ul>
+<li><code>TENOR_API_KEY</code> untuk GIF search.</li>
+<li><code>TRANSCRIPTION_API_URL</code>, <code>TRANSCRIPTION_API_KEY</code>, dan opsional <code>TRANSCRIPTION_MODEL</code> untuk transkripsi otomatis.</li>
+<li>Binary FFmpeg dengan encoder <code>libwebp</code> untuk sticker creator, GIF maker, serta trim.</li>
+<li>LiveKit SFU dan TURN untuk live audio/call. Source tidak menyediakan media server.</li>
+<li>HTTPS origin, SMTP, Firebase service account, dan penyimpanan media sesuai konfigurasi deployment.</li>
+</ul>
+<h2>Belum boleh disebut production complete</h2>
+<ul>
+<li>APK 3.0.0 tidak berhasil dibangun di lingkungan ini karena Gradle 8.13 tidak dapat diunduh dari <code>services.gradle.org</code> (DNS failure). Tidak ada APK di paket.</li>
+<li>Uji dua akun terhadap staging, FCM pada perangkat nyata, kualitas LiveKit, dan transkripsi provider belum dilakukan.</li>
+<li>E2EE penuh belum selesai: prekey directory/opaque envelope bukan Signal Protocol lengkap; belum ada integrasi client Double Ratchet, verifikasi identitas, key rotation dan encrypted backup yang diaudit.</li>
+<li>Database masih memakai state JSON/JSONB single-writer; belum migrasi relasional penuh dan multi-writer.</li>
+<li>Media masih memakai local DATA_DIR; object storage/CDN production belum selesai.</li>
+<li>Payment gateway, settlement/refund/chargeback, HAWIYA isolated plugin sandbox, dan Mini Apps sandbox belum selesai.</li>
+<li>Document preview tidak merender semua format Office/arsip; beberapa tipe dibuka melalui aplikasi eksternal.</li>
+</ul>
+<p>Status ini menggambarkan source dan pemeriksaan yang benar-benar dijalankan, bukan klaim kelulusan produksi.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

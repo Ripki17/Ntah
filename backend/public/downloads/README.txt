@@ -1,0 +1,1 @@
+Untuk menerbitkan APK, unggah file APK rilis yang sudah ditandatangani ke folder ini dengan nama RKA-CHAT.apk. Pastikan APK telah diuji, signature/key dikelola pemilik, dan changelog sesuai. Jangan mengunggah APK debug atau file rahasia.

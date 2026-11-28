@@ -1,0 +1,121 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NATIVE COMPATIBILITY MATRIX · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · hawiya-native</div><h1>NATIVE COMPATIBILITY MATRIX</h1></header><main class="wrap"><article class="panel markdown"><h1>HAWIYA → R,K,A CHAT Native Compatibility Matrix</h1>
+<p>This matrix distinguishes code retained from features verified by the native adapter. A plugin file being present does not mean its full legacy platform behavior has been ported.</p>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Native status</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Bot identity + one-time pairing</td>
+  <td>Implemented</td>
+  <td>Bot Saya code, 10-minute expiry, single use, token rotation</td>
+</tr>
+<tr>
+  <td>Authentication storage</td>
+  <td>Implemented</td>
+  <td>AES-256-GCM token vault; persistent volume required</td>
+</tr>
+<tr>
+  <td>Private DM update polling</td>
+  <td>Implemented</td>
+  <td>Bot API update polling with persistent offset</td>
+</tr>
+<tr>
+  <td>Text, quote metadata</td>
+  <td>Implemented</td>
+  <td>Includes quoted sender/text/type/media ID</td>
+</tr>
+<tr>
+  <td>Image/video/audio/document/sticker</td>
+  <td>Adapter implemented</td>
+  <td>Upload/download through RKA Bot API; validate each plugin's MIME/caption assumptions</td>
+</tr>
+<tr>
+  <td>Rich card, interactive actions, carousel</td>
+  <td>Adapter implemented</td>
+  <td>Keeps RKA semantic message types</td>
+</tr>
+<tr>
+  <td>AI plugins</td>
+  <td>Partial</td>
+  <td>Existing providers retained; requires valid provider keys and payload compatibility</td>
+</tr>
+<tr>
+  <td>Downloader plugins</td>
+  <td>Partial</td>
+  <td>External provider/network dependencies; media outputs pass through native transport</td>
+</tr>
+<tr>
+  <td>Maker/canvas/sticker plugins</td>
+  <td>Partial</td>
+  <td>Native media send available; individual generators still need runtime validation</td>
+</tr>
+<tr>
+  <td>Personal games and quizzes</td>
+  <td>Partial</td>
+  <td>One-to-one sessions may work; live/WA-specific interactions need per-game validation</td>
+</tr>
+<tr>
+  <td>Local economy</td>
+  <td>Partial</td>
+  <td>Uses local JSON state; user IDs now come from RKA account IDs</td>
+</tr>
+<tr>
+  <td>Group moderation / group-only commands</td>
+  <td>Unsupported</td>
+  <td>RKA Bot API currently provides private DM updates only</td>
+</tr>
+<tr>
+  <td>Community/channel administration</td>
+  <td>Unsupported</td>
+  <td>Needs dedicated native Bot API permissions and update events</td>
+</tr>
+<tr>
+  <td>WhatsApp number/JID/contact utilities</td>
+  <td>Unsupported</td>
+  <td>No phone-number/JID mapping in this runtime</td>
+</tr>
+<tr>
+  <td>WhatsApp status/newsletter operations</td>
+  <td>Unsupported</td>
+  <td>No matching native endpoint</td>
+</tr>
+<tr>
+  <td>Broadcast / mass send</td>
+  <td>Disabled</td>
+  <td>Unsolicited mass outreach blocked</td>
+</tr>
+<tr>
+  <td>Remote plugin install / file mutation</td>
+  <td>Disabled</td>
+  <td>Prevents chat-triggered server code modification</td>
+</tr>
+<tr>
+  <td>JavaScript / shell execution</td>
+  <td>Disabled</td>
+  <td>No arbitrary command execution from chat</td>
+</tr>
+<tr>
+  <td>View-once bypass / recovery</td>
+  <td>Disabled</td>
+  <td>Not migrated</td>
+</tr>
+<tr>
+  <td>Gambling / slot / betting</td>
+  <td>Disabled</td>
+  <td>Not included in native bot release</td>
+</tr>
+</tbody>
+</table>
+<h2>Conversion policy</h2>
+<ul>
+<li>Compatible command logic is retained and adapted to RKA user IDs, private chat IDs, media APIs and Rich payloads.</li>
+<li>A feature requiring unsupported platform primitives must fail with an explicit “not supported by native RKA Bot API” response; it must not fabricate JIDs or remote actions.</li>
+<li>Internal system events remain internal and are not emitted as public Rich bubbles.</li>
+<li>Group Bot API support is a separate backend milestone and is not enabled by setting an environment variable.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

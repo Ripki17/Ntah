@@ -1,0 +1,9 @@
+{
+  "name": "rka-chat-bot-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "rka-chat-bot": "file:.." }
+}

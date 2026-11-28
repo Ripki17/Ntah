@@ -1,0 +1,167 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PARITY MATRIX v2.5.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>PARITY MATRIX v2.5.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Parity Matrix — R,K,A CHAT v2.5.0</h1>
+<p>Status menunjukkan ketersediaan source/UI saat ini, bukan sertifikasi atau kesamaan penuh dengan platform acuan.</p>
+<h2>WhatsApp-inspired</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Status v2.5.0</th>
+  <th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Direct &amp; group chat</td>
+  <td>Ada</td>
+  <td>Basis pesan native/Web dari versi terdahulu.</td>
+</tr>
+<tr>
+  <td>Reply, edit, delete, forward</td>
+  <td>Ada</td>
+  <td>Kontrol tambahan Web; Android memiliki dukungan reply/edit/delete sesuai komponen chat yang tersedia.</td>
+</tr>
+<tr>
+  <td>Reaction &amp; saved/starred message</td>
+  <td>Ada</td>
+  <td>Kontrol Web dan fitur native yang sudah ada.</td>
+</tr>
+<tr>
+  <td>Read receipts &amp; typing</td>
+  <td>Ada</td>
+  <td>Web mengirim read receipt/typing; preferensi read receipt untuk chat pribadi.</td>
+</tr>
+<tr>
+  <td>Media dan preview</td>
+  <td>Parsial</td>
+  <td>Image/PDF/link preview; dukungan format dan ukuran tetap tergantung server/perangkat.</td>
+</tr>
+<tr>
+  <td>Stories/status</td>
+  <td>Ada</td>
+  <td>Native viewer telah ada; Web composer/viewer teks/foto dengan music-link metadata.</td>
+</tr>
+<tr>
+  <td>Live location</td>
+  <td>Parsial</td>
+  <td>Native foreground service dan Web geolocation ada; ketahanan background, peta, akurasi, dan lifecycle perlu uji device.</td>
+</tr>
+<tr>
+  <td>Account recovery/multi-device</td>
+  <td>Parsial</td>
+  <td>Sistem akun dan QR pairing tersedia; belum memiliki semua jaminan multi-device WhatsApp.</td>
+</tr>
+<tr>
+  <td>Production E2EE</td>
+  <td>Belum</td>
+  <td>Envelope/device-key scaffold bukan implementasi Signal Protocol.</td>
+</tr>
+</tbody>
+</table>
+<h2>Telegram-inspired</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Status v2.5.0</th>
+  <th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Channels</td>
+  <td>Ada</td>
+  <td>Sistem channel dan posting dari versi sebelumnya.</td>
+</tr>
+<tr>
+  <td>Status/story + music link</td>
+  <td>Ada</td>
+  <td>Link ke layanan musik; audio tidak di-host.</td>
+</tr>
+<tr>
+  <td>Chat folders</td>
+  <td>Ada</td>
+  <td>Pengelompokan percakapan.</td>
+</tr>
+<tr>
+  <td>Bots &amp; SDK</td>
+  <td>Parsial</td>
+  <td>Bot API/SDK, webhook, inline-result catalogue; belum sandbox/marketplace dengan skala Telegram.</td>
+</tr>
+<tr>
+  <td>Rich media pipeline</td>
+  <td>Parsial</td>
+  <td>Upload dan preview inti; transcoding/CDN/large-file delivery belum setara.</td>
+</tr>
+<tr>
+  <td>Public discovery and scale</td>
+  <td>Belum</td>
+  <td>Perlu abuse prevention, indexing, distributed storage, dan capacity planning.</td>
+</tr>
+</tbody>
+</table>
+<h2>Discord-inspired</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Status v2.5.0</th>
+  <th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Servers/workspaces</td>
+  <td>Ada</td>
+  <td>Membuat/join server publik atau invite.</td>
+</tr>
+<tr>
+  <td>Roles &amp; hierarchy</td>
+  <td>Ada</td>
+  <td>Backend validates hierarchy and permissions.</td>
+</tr>
+<tr>
+  <td>Channel permissions</td>
+  <td>Ada</td>
+  <td>Permission overrides per channel.</td>
+</tr>
+<tr>
+  <td>Text/announcement/forum channels</td>
+  <td>Ada</td>
+  <td>Server route + Android/Web UI.</td>
+</tr>
+<tr>
+  <td>Threads and polls</td>
+  <td>Ada</td>
+  <td>Android/Web UI, vote, reactions.</td>
+</tr>
+<tr>
+  <td>Voice channels</td>
+  <td>Ada, butuh SFU</td>
+  <td>LiveKit; <code>connectVoice</code> dan <code>speak</code> dicek.</td>
+</tr>
+<tr>
+  <td>Screen share in group voice</td>
+  <td>Belum</td>
+  <td>One-to-one Web screen share sebelumnya tidak membuktikan group SFU screen share.</td>
+</tr>
+<tr>
+  <td>Live presence/voice roster</td>
+  <td>Parsial</td>
+  <td>LiveKit participant feed pada UI panggilan; belum panel channel presence lengkap.</td>
+</tr>
+<tr>
+  <td>Events, stage channels, moderation automations</td>
+  <td>Belum</td>
+  <td>Perlu workflow khusus.</td>
+</tr>
+</tbody>
+</table>
+<h2>Platform parity &amp; QA</h2>
+<ul>
+<li>Android dan Web kini menggunakan flow workspace voice yang sama pada API backend.</li>
+<li>Admin Android tetap panel pengelolaan; bukan replika Discord/Telegram/WhatsApp end-user client.</li>
+<li>Build Android belum terverifikasi pada environment ini.</li>
+<li>LiveKit SFU, SMTP, push provider, PostgreSQL staging, dan WebRTC antarperangkat belum menjalani integration test menyeluruh.</li>
+<li>Tidak ada klaim “100% parity”; cakupan ini akan berkembang per release.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

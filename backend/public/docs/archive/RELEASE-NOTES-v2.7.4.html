@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.7.4 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.7.4</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.7.4 — Unified Master Protocol</h1>
+<h2>Included</h2>
+<ul>
+<li>Combined the user-supplied WPPConnect <code>WAProto.proto</code> snapshot (WhatsApp Web schema comment: <code>2.3000.1056008220</code>) and RKA-owned extension schema into one <code>proto3</code> master file.</li>
+<li>Preserved upstream <code>package waproto</code> and upstream definitions as the master-file prefix.</li>
+<li>Added <code>RKA_</code> prefixes to RKA extension message/enum type names to prevent symbol collisions.</li>
+<li>Added public static schema copy, developer-doc links, protocol guide, attribution notice, and Apache-2.0 license text.</li>
+<li>Updated backend package and Android version metadata to 2.7.4 / versionCode 274.</li>
+</ul>
+<h2>Validation</h2>
+<ul>
+<li>Structural checks: passed (balanced braces, one proto3 syntax declaration, one package, no imports, no duplicate top-level declarations).</li>
+<li>Backend JS syntax check: passed. Unit tests: 38/38 passed.</li>
+<li>Protobuf compiler: not available in this environment; formal <code>protoc</code> compilation is not claimed.</li>
+<li>Android APK build and device QA: not performed.</li>
+</ul>
+<h2>Compatibility</h2>
+<p>This release consolidates schemas only. It does not implement WhatsApp authentication, pairing, transport, cryptographic interoperability, or enable all schema types in RKA's runtime APIs.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

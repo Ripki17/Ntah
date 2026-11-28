@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v3.0.8 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v3.0.8</h1></header><main class="wrap"><article class="panel markdown"><h1>Build validation v3.0.8</h1>
+<ul>
+<li><code>backend/npm run check</code>: PASS.</li>
+<li><code>backend/npm run test:unit</code>: 143/143 PASS.</li>
+<li><code>hawiya-native/npm run check</code>: PASS.</li>
+<li><code>hawiya-native/npm test</code>: 10/10 PASS.</li>
+<li>All Android resource XML files were parsed with Python <code>xml.etree.ElementTree</code>: 156/156 valid.</li>
+<li>The local container has no installed <code>gradle</code> command and no cached Gradle 8.13 wrapper distribution, so a Kotlin/Gradle compile cannot be truthfully claimed here. No APK is included.</li>
+</ul>
+<p>Run the release build in the user's GitHub Actions environment (Java 17 + Android SDK):</p>
+<pre><code class="language-bash">cd client-android
+chmod +x ./gradlew
+./gradlew assembleRelease --no-daemon --stacktrace
+</code></pre>
+<p>Then install the produced APK on at least one physical Android device. Verify the list screen, chats, dialogs/sheets, profile/settings, auth/recovery, workspace/channel, media studio, and one-to-one/group audio/video calls.</p>
+<p>For the specific TLS failure from the submitted screenshots, check the actual server-side <code>LIVEKIT_URL</code>. It must be <code>wss://</code> and the TLS certificate SAN must cover the exact host. Never bypass certificate verification.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

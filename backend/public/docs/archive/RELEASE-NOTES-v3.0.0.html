@@ -1,0 +1,49 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v3.0.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v3.0.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v3.0.0 — Consolidated Messenger &amp; Social Platform</h1>
+<h2>Ringkasan</h2>
+<p>v3.0.0 menggabungkan pekerjaan dari roadmap v2.9.1 sampai v3.0.0 ke satu source update. Fokusnya adalah menyambungkan alur yang sebelumnya terpisah antara backend, Web, dan Android sambil mempertahankan fitur v2.9.0.</p>
+<h2>Messaging</h2>
+<ul>
+<li>Jadwal pesan mendukung pengulangan harian, mingguan, dan bulanan dengan interval terbatas, maksimal 100 kemunculan, serta batas horizon satu tahun. Pengiriman tetap memakai scheduler persisten yang sudah ada.</li>
+<li>Edit history menyimpan hingga 20 revisi pesan teks biasa. Pesan terenkripsi dan view-once tidak masuk riwayat.</li>
+<li>Beberapa pesan dapat dipin dalam satu percakapan; izin grup mengikuti owner/admin, sedangkan anggota percakapan langsung dapat mengelola pin.</li>
+<li>Folder percakapan dan filter unread tersambung dengan preferensi percakapan yang sudah ada.</li>
+<li>Forward menyediakan mode attributed atau copy dan opsi menyertakan caption; pesan view-once tidak diteruskan.</li>
+<li>Draft tersimpan di server dan dapat dipulihkan antarperangkat.</li>
+<li>Transkrip audio mendukung input manual dan provider otomatis yang kompatibel dengan endpoint transkripsi berbasis HTTPS. Provider memerlukan konfigurasi server.</li>
+</ul>
+<h2>Social &amp; Community</h2>
+<ul>
+<li>Profil publik mempunyai handle <code>@id</code> unik yang dinormalisasi dan dapat disembunyikan melalui pengaturan visibilitas.</li>
+<li>Endpoint mutual groups dan mutual contacts menghormati izin serta preferensi privasi.</li>
+<li>Channel discovery hanya menampilkan channel yang memang publik dan dapat diikuti melalui alur join yang ada.</li>
+<li>Kalender komunitas mendukung event publik, event workspace, dan event anggota percakapan; RSVP dan penghapusan dibatasi sesuai keanggotaan/izin.</li>
+<li>Live audio room memanfaatkan workspace Stage/group voice berbasis LiveKit yang sudah tersedia. Ini bukan server audio bawaan: LiveKit dan konfigurasi TURN tetap dibutuhkan.</li>
+</ul>
+<h2>Media</h2>
+<ul>
+<li>Sticker creator mengonversi gambar menjadi WebP statis 512×512 menggunakan FFmpeg/libwebp, dengan batas hasil 1 MB. Sticker pack dapat dibuat, ditemukan, dipasang, dan dipilih dari chat pada Android/Web.</li>
+<li>GIF search memakai Tenor API dengan <code>contentfilter=high</code>; membutuhkan <code>TENOR_API_KEY</code>.</li>
+<li>GIF maker memakai FFmpeg untuk klip hingga 12 detik.</li>
+<li>Video trim dibatasi 60 detik; audio trim dibatasi 600 detik.</li>
+<li>Album 1–10 item dapat dikelola oleh pengirimnya.</li>
+<li>Document preview menyediakan metadata dan pratinjau untuk format teks/PDF yang didukung; dokumen bisa memiliki entri versi baru. Android membuka file cache melalui viewer eksternal.</li>
+</ul>
+<h2>Kompatibilitas dan versi</h2>
+<ul>
+<li>Android <code>versionCode=300</code>, <code>versionName=3.0.0</code>.</li>
+<li>Backend package <code>3.0.0</code>.</li>
+<li>HAWIYA native runtime dipertahankan tanpa mengganti protokol Bot API.</li>
+<li>API yang ada dipertahankan; collection baru dinormalisasi saat startup. Periksa <code>MIGRATION-v3.0.0.md</code> sebelum deployment.</li>
+</ul>
+<h2>Validasi</h2>
+<ul>
+<li>Backend <code>npm run check</code>: lulus.</li>
+<li>Backend unit tests: 129/129 lulus.</li>
+<li>HAWIYA checks dan tests: 10/10 lulus.</li>
+<li>Android XML resources: 145/145 parse valid.</li>
+<li>ZIP release dan SHA-256: verifikasi lulus.</li>
+<li>APK belum dibuat: Gradle 8.13 wrapper tidak dapat diunduh karena DNS <code>services.gradle.org</code> tidak tersedia di lingkungan build.</li>
+<li>Staging dua akun, push fisik, LiveKit, dan provider transkripsi belum diuji pada layanan nyata.</li>
+</ul>
+<p>Lihat <code>STATUS-v3.0.0.md</code>, <code>PARITY-MATRIX-v3.0.0.md</code>, <code>TEST-RESULTS-v3.0.0.md</code>, dan <code>BUILD-VALIDATION-v3.0.0.md</code> untuk status detail dan batas verifikasi.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

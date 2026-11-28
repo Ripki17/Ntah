@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SECURITY AND PRIVACY · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · backend/docs</div><h1>SECURITY AND PRIVACY</h1></header><main class="wrap"><article class="panel markdown"><h1>Security and privacy notes</h1>
+<h2>Account separation</h2>
+<ul>
+<li>Native profile bootstrap is based on explicit contact, conversation/group, and relevant channel relationships; it no longer returns the global user directory.</li>
+<li>Exact ID/username lookup is required. A lookup adds the target only to the requesting user's contact book; it is not reciprocal.</li>
+<li>Android stores preferences per account namespace and uses separate SQLite files by user ID. Media and avatar files are stored in account-specific directories.</li>
+<li>JWTs, native device tokens, and bot tokens are separate credentials. New v2.9.0 user JWTs are bound to a server-side seven-day session ID; HTTP and Socket.IO check the session record on each connection/request. Single-session revocation and account-wide logout are available. Native device revocation is checked on native HTTP and WebSocket authentication; active native sockets are also closed on revocation. Legacy JWTs without a session ID remain valid until their previous expiration or account auth-version change, so they are not individually revocable.</li>
+</ul>
+<h2>Email OTP</h2>
+<ul>
+<li>Configure SMTP before enabling permanent email accounts.</li>
+<li>Never commit <code>.env</code>, SMTP credentials, Firebase service account JSON, JWT secrets, database backups, or bot tokens.</li>
+<li>Use a mailbox app password where supported. Require TLS at the SMTP provider.</li>
+<li>Use a strong random <code>JWT_SECRET</code> (at least 32 characters; 64+ random hex chars recommended).</li>
+<li>Set reverse proxy rate limits and keep Node.js updated.</li>
+</ul>
+<h2>Moderation privacy</h2>
+<p>The server currently stores ordinary message content in a form the service can process. TLS/WSS is transport protection, not E2EE; an operator with privileged access to the server/database may technically access stored content. The application does not provide a covert endpoint or developer bot scope for staff to browse every private chat. Moderation evidence is attached only when a user submits a report referencing a message they can access. Keep this boundary, restrict admin access, audit moderation actions, publish a clear privacy policy, and define retention periods before production.</p>
+<h2>Encryption and backups</h2>
+<p>TLS protects data in transit; v2.9.0 hardens the public key directory with requester-authenticated, idempotent, rate-limited one-time-prekey claims and consumed-key preservation, but the clients still do <strong>not</strong> implement production end-to-end encryption. The server continues to store normal chat messages in application-readable form. Do not advertise E2EE until cryptographic protocol integration, key lifecycle, multi-device sync, encrypted attachments, recovery, interoperability tests, and independent review have been completed. Backups must be encrypted at rest, access-controlled, and restore-tested. Email recovery restores account access, not an E2EE recovery key.</p>
+<h2>Limits</h2>
+<ul>
+<li>The v2.9.0 key-directory claim endpoint is only a server primitive. It does not implement X3DH/PQXDH, Double Ratchet, authenticated identity verification, encrypted attachments, secure key backup/recovery, or a complete cryptographic client. The existing server can still process ordinary message content.</li>
+<li>Native Android uploads use owner-scoped 2 MiB resumable chunks, but media is still committed to local disk. Object storage/CDN, malware scanning, transcoding, and production retention pipelines are separate work.</li>
+</ul>
+<p>The JSON database is a single-process, small-deployment store. PostgreSQL mode now provides runtime persistence through a single-writer JSONB compatibility snapshot; it is not yet normalized or multi-writer. Back up before upgrading. For production scale, finish the normalized PostgreSQL migration and object storage with migrations, transactions, retention controls, and tested restore procedures.</p>
+<p>The web client is a functional browser client, not a feature-complete replacement for Android or feature parity with WhatsApp/Telegram/Discord. LiveKit SFU group calls need an independently deployed SFU; WebRTC signaling is not itself a media relay. Push notifications require owner-managed Firebase configuration. The app updater still requires a signed release APK and a published version manifest.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

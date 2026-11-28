@@ -1,0 +1,59 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v2.7.9.1 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v2.7.9.1</h1></header><main class="wrap"><article class="panel markdown"><h1>Android CI failure repair validation</h1>
+<p>Date: 2026-11-25</p>
+<h2>Reported Kotlin compiler errors addressed</h2>
+<table>
+<thead>
+<tr>
+  <th>Target</th>
+  <th>Error</th>
+  <th>Repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Client</td>
+  <td><code>GroupCallActivity.kt:169 unresolved collect</code></td>
+  <td>Import LiveKit's <code>io.livekit.android.events.collect</code> extension and collect <code>Room.events</code> with a lambda.</td>
+</tr>
+<tr>
+  <td>Client</td>
+  <td><code>Rich.kt:688 unresolved acc</code></td>
+  <td>Thread the existing accent color parameter into <code>bindMediaBundle</code>.</td>
+</tr>
+<tr>
+  <td>Admin</td>
+  <td><code>MainActivity.kt:22 unresolved core</code></td>
+  <td>Remove <code>androidx.core.graphics.ColorUtils</code>; use platform <code>android.graphics.Color</code> helpers.</td>
+</tr>
+<tr>
+  <td>Admin</td>
+  <td><code>fillViewport</code></td>
+  <td>Use the Kotlin synthetic property <code>isFillViewport</code>.</td>
+</tr>
+<tr>
+  <td>Admin</td>
+  <td><code>ScrollView.LayoutParams</code></td>
+  <td>Use <code>FrameLayout.LayoutParams</code>.</td>
+</tr>
+<tr>
+  <td>Admin</td>
+  <td><code>ColorUtils</code></td>
+  <td>Use <code>Color.argb</code> and RGB channel helpers.</td>
+</tr>
+<tr>
+  <td>Admin</td>
+  <td><code>marginTop</code></td>
+  <td>Use <code>topMargin</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2>Checks completed here</h2>
+<ul>
+<li>10 source-level assertions covering every reported unresolved symbol: <strong>10 passed</strong>.</li>
+<li>Backend <code>npm run check</code>: <strong>passed</strong>.</li>
+<li>Backend <code>npm run test:unit</code>: <strong>80 passed, 0 failed</strong>.</li>
+</ul>
+<h2>Checks not completed here</h2>
+<p>Android <code>assembleRelease</code> for client and admin was attempted, but the wrapper could not download Gradle 8.13 because this environment could not resolve <code>services.gradle.org</code> (<code>UnknownHostException</code>). Therefore <strong>neither APK is certified as built by this environment</strong>. Run the two Gradle builds in CI after applying this source patch.</p>
+<p>The backend tests do not compile Kotlin and must not be interpreted as APK build validation.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Membangun kartu pesan deklaratif R,K,A CHAT melalui Bot SDK."><title>Developer Extensions · R,K,A CHAT</title><link rel="stylesheet" href="/developers/dev.css"></head><body><main class="wrap content"><article class="panel"><div class="eyebrow">DEVELOPER SDK · 3.9.5</div><h1>Build your own message cards</h1><p><code>generic_extension</code> memungkinkan bot membuat kartu khusus dengan komponen deklaratif yang sama di Android dan Web. Renderer tidak menjalankan HTML atau JavaScript dari pesan.</p><h2>Node.js Bot SDK</h2><pre><code>await ctx.replyWithExtension({
+  namespace: 'id.rkadesign.buildbot',
+  schemaVersion: '1.0.0',
+  title: 'Build status',
+  components: [
+    { kind: 'badge', text: 'LULUS' },
+    { kind: 'key_value', label: 'Versi', value: '3.9.5' },
+    { kind: 'list', items: ['Syntax check', 'Unit tests'] },
+    { kind: 'code', language: 'text', code: 'BUILD OK' }
+  ]
+});</code></pre><h2>HAWIYA builder</h2><pre><code>const card = new Extension(transport, 'id.rkadesign.buildbot', 'Build status')
+  .setVersion('1.0.0')
+  .addBadge('LULUS')
+  .addKeyValue('Versi', '3.9.5')
+  .addList(['Syntax check', 'Unit tests'])
+  .addCode('text', 'BUILD OK');
+await card.send(chatId);</code></pre><h2>Komponen yang diizinkan</h2><ul><li><code>heading</code>, <code>text</code>, <code>badge</code>, <code>quote</code>, <code>divider</code></li><li><code>key_value</code> dengan label dan value</li><li><code>list</code> berisi 1–12 item</li><li><code>code</code> dengan bahasa dan teks kode statis</li></ul><h2>Validasi dan keamanan</h2><p>Namespace menggunakan gaya reverse-DNS. Kartu dibatasi 1–24 komponen, ukuran teks dan kode, serta total payload. HTML, script, iframe, remote module, shell command, dan native bridge tidak didukung. Aksi bot harus melalui endpoint callback RKA yang memeriksa izin di server.</p><p>Client 3.9.5 memakai version code <code>395</code>. Client lama menerima fallback teks; payload aslinya tetap disimpan.</p><p><a href="/developers/message-types.html">Lihat semua 220 definisi schema</a> · <a href="/protocol/rka-message.proto">RKA Protobuf</a></p><h2>WAProto-inspired helpers 3.9.5</h2><p>Node.js Bot SDK juga menyediakan <code>replyWithInstantImage</code>, <code>replyWithInstantVideo</code>, <code>replyWithGroupMentionCard</code>, <code>replyWithBotForwardedCard</code>, <code>replyWithNewsletterAdminProfile</code>, <code>replyWithNewsletterAdminInvite</code>, <code>replyWithScheduledCallUpdate</code>, dan <code>replyWithEventCover</code>. Lihat dokumentasi SDK untuk contoh payload dan batasan setiap kartu.</p></article></main></body></html>

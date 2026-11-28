@@ -1,0 +1,28 @@
+Third-party protocol schema attribution
+=========================================
+
+The upstream WAProto definitions included at the beginning of
+backend/protocol/RKA-CHAT-MASTER.proto are sourced from:
+
+  https://github.com/wppconnect-team/wa-proto
+  File: WAProto.proto
+  Upstream package: waproto
+  Snapshot comment in supplied source: WhatsApp Version 2.3000.1056008220
+  Copyright: Copyright 2022 WPPConnect Team
+  License: Apache License, Version 2.0
+
+The upstream schema text is retained as supplied, followed by a separately
+namespaced R,K,A CHAT extension layer. RKA extension symbols are prefixed
+with RKA_. The combined file is a derivative/combined source distribution;
+see LICENSE-THIRD-PARTY-WA-PROTO for the applicable Apache-2.0 license text.
+
+WPPConnect and WhatsApp/Meta are independent of R,K,A CHAT. This project is
+not endorsed by, affiliated with, or supported by WhatsApp or Meta.
+The schema does not provide WhatsApp authentication, transport, account
+linking, encryption interoperability, or guaranteed wire compatibility.
+
+Uploaded WAProto.proto SHA-256:
+  42b353007d3cebe003f74f0f48a1e04d92ad32138b45e645e13b575d0e975aea
+
+Combined RKA-CHAT-MASTER.proto SHA-256:
+  aaaec3ba457e652f8fe3b6b30e94fc56899d53e676ac4b7d4c81194e7cefe2c4

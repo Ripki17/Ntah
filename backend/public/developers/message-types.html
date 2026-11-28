@@ -1,0 +1,181 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><meta name="description" content="168 bubble-sendable, 3 action-sendable, 5 specialized-sendable, 19 schema-only, 17 internal, dan 8 server-only dibedakan secara eksplisit. Payload tervalidasi server dan mengikuti versi schema RKA."><title>Message Types · R,K,A CHAT Developers</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/extensions.html">Extension SDK</a><a href="/developers/proto-message-families.html">Proto families</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">MESSAGE CONTRACT · 3.9.5</div><h1>Jangan tebak format pesan. Periksa schema.</h1><p>168 bubble-sendable, 3 action-sendable, 5 specialized-sendable, 19 schema-only, 17 internal, dan 8 server-only dibedakan secara eksplisit. Payload tervalidasi server dan mengikuti versi schema RKA.</p><div class="actions"><a class="btn" href="/developers/quickstart.html">Mulai membuat bot</a><a class="btn secondary" href="/developers/api.html">Jelajahi API</a></div></header><main class="wrap layout"><aside class="side"><strong>Dokumentasi developer</strong><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">Bot REST API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/proto-message-families.html">Proto families</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/docs/RKA-BOT-API.html">API reference HTML</a><a href="/docs/archive/">Dokumentasi arsip</a><a href="/protocol/rka-message.proto">RKA protobuf</a></aside><div class="content"><section class="panel"><h2>Status dukungan</h2><div class="grid"><article class="card"><div class="stat">168</div><h3><span class="pill ok">sendable</span></h3><p>Bubble pesan yang diterima endpoint Bot API publik.</p></article><article class="card"><div class="stat">3</div><h3><span class="pill">action_sendable</span></h3><p>Aksi domain; hanya reaction dan poll vote yang tersedia untuk Bot API.</p></article><article class="card"><div class="stat">5</div><h3><span class="pill">specialized_sendable</span></h3><p>Operasi khusus yang memerlukan sesi pengguna dan endpoint domain.</p></article><article class="card"><div class="stat">19</div><h3><span class="pill warn">schema_only</span></h3><p>Tercatat pada schema, belum diaktifkan untuk penggunaan publik.</p></article><article class="card"><div class="stat">17</div><h3><span class="pill">internal</span></h3><p>Control-plane/protokol internal, bukan pesan bot publik.</p></article><article class="card"><div class="stat">8</div><h3><span class="pill">server_only</span></h3><p>Record domain yang hanya boleh dibuat oleh server setelah operasi sah.</p></article></div><p class="callout">Jumlah dan status di bawah diambil langsung dari <code>backend/lib/message-types.js</code> dan file machine-readable <code>message-schema.json</code>. HTML mini-app berjalan offline dalam sandbox; template dan dokumen berketerangan juga tersedia. Selalu periksa schema yang dikirim server sebelum memakai tipe tertentu.</p></section>
+<section class="panel"><h2>Schema explorer</h2><p>Cari nama tipe atau deskripsi. Pilih status agar hanya tipe tertentu yang ditampilkan.</p><div class="filter-row"><input id="search" placeholder="Cari mis. carousel, poll, location…"><select id="status"><option value="all">Semua status</option><option value="sendable">Sendable</option><option value="action_sendable">Action sendable</option><option value="specialized_sendable">Specialized sendable</option><option value="schema_only">Schema only</option><option value="internal">Internal</option><option value="server_only">Server only</option></select></div><div class="search-count" id="count"></div><div id="typeList"></div></section>
+<section class="panel"><h2>Contoh envelope</h2><pre>{
+  "schema_version": "rka.chat.v2",
+  "type": "rich_card",
+  "chat_id": "USER_ID",
+  "payload": {
+    "title": "Informasi bot",
+    "body": "Halo dari R,K,A CHAT",
+    "actions": [{"id":"open","text":"Buka"}]
+  },
+  "context": {"quoted_message_id": null,"mentions": []}
+}</pre><p>Jangan mengirim <code>form_response</code> dari bot; tipe itu dibuat oleh alur server privat. Jangan membuat <code>receipt</code>, <code>key_distribution</code>, <code>encrypted_payload</code>, atau tipe internal lainnya.</p></section>
+<section class="panel"><h2>Contoh payload per kelompok tipe</h2><p>Contoh berikut mengikuti validasi field backend saat dokumentasi ini dibangun. Gunakan endpoint <code>sendStructuredMessage</code> dengan properti <code>chat_id</code>, <code>type</code>, dan <code>payload</code>. Untuk tipe media (image, video, audio, document, sticker, ptv, gif_media, video_clip), upload file lebih dahulu dan sertakan <code>media_id</code>. Contoh harga dan lokasi adalah data ilustrasi.</p><div class="grid"><article class="card"><h3><code>location</code></h3><pre>{
+  &quot;latitude&quot;: -6.2,
+  &quot;longitude&quot;: 106.8,
+  &quot;name&quot;: &quot;Jakarta&quot;
+}</pre></article><article class="card"><h3><code>contact</code></h3><pre>{
+  &quot;displayName&quot;: &quot;RKA Support&quot;,
+  &quot;phone&quot;: &quot;+6281234567890&quot;
+}</pre></article><article class="card"><h3><code>contacts</code></h3><pre>{
+  &quot;contacts&quot;: [
+    {
+      &quot;displayName&quot;: &quot;RKA Support&quot;,
+      &quot;phone&quot;: &quot;+6281234567890&quot;
+    }
+  ]
+}</pre></article><article class="card"><h3><code>poll</code></h3><pre>{
+  &quot;question&quot;: &quot;Pilih topik berikutnya&quot;,
+  &quot;options&quot;: [
+    &quot;AI&quot;,
+    &quot;Game&quot;,
+    &quot;Belajar&quot;
+  ],
+  &quot;allowMultiple&quot;: false
+}</pre></article><article class="card"><h3><code>event</code></h3><pre>{
+  &quot;title&quot;: &quot;Rapat komunitas&quot;,
+  &quot;startsAt&quot;: &quot;2026-12-01T10:00:00+07:00&quot;,
+  &quot;endsAt&quot;: &quot;2026-12-01T11:00:00+07:00&quot;
+}</pre></article><article class="card"><h3><code>carousel</code></h3><pre>{
+  &quot;cards&quot;: [
+    {
+      &quot;title&quot;: &quot;Panduan API&quot;,
+      &quot;body&quot;: &quot;Pelajari endpoint bot&quot;,
+      &quot;actions&quot;: [
+        {
+          &quot;id&quot;: &quot;open_docs&quot;,
+          &quot;text&quot;: &quot;Dokumentasi&quot;
+        }
+      ]
+    }
+  ]
+}</pre></article><article class="card"><h3><code>quiz</code></h3><pre>{
+  &quot;questions&quot;: [
+    {
+      &quot;question&quot;: &quot;HTTP berjalan di atas?&quot;,
+      &quot;options&quot;: [
+        &quot;TCP&quot;,
+        &quot;PNG&quot;
+      ],
+      &quot;correctIndex&quot;: 0
+    }
+  ]
+}</pre></article><article class="card"><h3><code>task</code></h3><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;title&quot;: &quot;Baca dokumentasi&quot;,
+      &quot;done&quot;: false
+    },
+    {
+      &quot;title&quot;: &quot;Tes bot&quot;,
+      &quot;done&quot;: false
+    }
+  ]
+}</pre></article><article class="card"><h3><code>checklist</code></h3><pre>{
+  &quot;items&quot;: [
+    &quot;Buat bot&quot;,
+    &quot;Pair bot&quot;,
+    &quot;Tes balasan&quot;
+  ]
+}</pre></article><article class="card"><h3><code>reminder</code></h3><pre>{
+  &quot;title&quot;: &quot;Cek status bot&quot;,
+  &quot;dueAt&quot;: &quot;2026-12-01T09:00:00+07:00&quot;
+}</pre></article><article class="card"><h3><code>code_block</code></h3><pre>{
+  &quot;language&quot;: &quot;javascript&quot;,
+  &quot;code&quot;: &quot;await bot.sendMessage(userId, &#x27;Halo&#x27;);&quot;
+}</pre></article><article class="card"><h3><code>table</code></h3><pre>{
+  &quot;columns&quot;: [
+    &quot;Fitur&quot;,
+    &quot;Status&quot;
+  ],
+  &quot;rows&quot;: [
+    [
+      &quot;Pairing&quot;,
+      &quot;Aktif&quot;
+    ],
+    [
+      &quot;Polling&quot;,
+      &quot;Aktif&quot;
+    ]
+  ]
+}</pre></article><article class="card"><h3><code>map</code></h3><pre>{
+  &quot;latitude&quot;: -6.2,
+  &quot;longitude&quot;: 106.8,
+  &quot;name&quot;: &quot;Jakarta&quot;,
+  &quot;markers&quot;: []
+}</pre></article><article class="card"><h3><code>form</code></h3><pre>{
+  &quot;title&quot;: &quot;Form masukan&quot;,
+  &quot;fields&quot;: [
+    {
+      &quot;id&quot;: &quot;topic&quot;,
+      &quot;label&quot;: &quot;Topik&quot;,
+      &quot;type&quot;: &quot;text&quot;
+    },
+    {
+      &quot;id&quot;: &quot;details&quot;,
+      &quot;label&quot;: &quot;Detail&quot;,
+      &quot;type&quot;: &quot;textarea&quot;
+    }
+  ]
+}</pre></article><article class="card"><h3><code>survey</code></h3><pre>{
+  &quot;title&quot;: &quot;Survei pengalaman&quot;,
+  &quot;questions&quot;: [
+    {
+      &quot;id&quot;: &quot;rating&quot;,
+      &quot;prompt&quot;: &quot;Bagaimana pengalamanmu?&quot;,
+      &quot;type&quot;: &quot;single&quot;,
+      &quot;options&quot;: [
+        &quot;Baik&quot;,
+        &quot;Cukup&quot;
+      ]
+    }
+  ]
+}</pre></article><article class="card"><h3><code>product</code></h3><pre>{
+  &quot;id&quot;: &quot;sku-01&quot;,
+  &quot;title&quot;: &quot;Produk contoh&quot;,
+  &quot;price&quot;: 25000
+}</pre></article><article class="card"><h3><code>product_catalog</code></h3><pre>{
+  &quot;products&quot;: [
+    {
+      &quot;id&quot;: &quot;sku-01&quot;,
+      &quot;title&quot;: &quot;Produk contoh&quot;,
+      &quot;price&quot;: 25000
+    }
+  ]
+}</pre></article><article class="card"><h3><code>album</code></h3><pre>{
+  &quot;items&quot;: [
+    &quot;MEDIA_ID_1&quot;,
+    &quot;MEDIA_ID_2&quot;
+  ]
+}</pre></article><article class="card"><h3><code>file_bundle</code></h3><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;media_id&quot;: &quot;MEDIA_ID_1&quot;
+    }
+  ]
+}</pre></article></div><div class="callout">Ini adalah contoh payload minimum/representatif, bukan pengganti pemeriksaan <code>/api/bot/v1/schema</code> dan validator di server. Beberapa tipe memiliki batas jumlah item, ukuran payload maksimal 64 KB, dan aturan tambahan.</div></section>
+<section class="panel"><h2>WhatsApp-proto-inspired RKA families · v3.4</h2><p>Delapan tipe konten tambahan tersedia untuk bot dan client. Struktur JSON di bawah adalah kontrak RKA sendiri, bukan payload protobuf WhatsApp mentah.</p><div class="grid">
+<article class="card"><h3><code>carousel_message</code></h3><pre>{"title":"Pilih layanan","cards":[{"id":"support","title":"Support","description":"Bantuan","actions":[{"id":"open","label":"Pilih","type":"reply","text":"Support"}]},{"id":"docs","title":"Dokumentasi","description":"Panduan RKA"}]}</pre></article>
+<article class="card"><h3><code>flow_message</code></h3><pre>{"title":"Pendaftaran","fields":[{"id":"name","label":"Nama","type":"text","required":true},{"id":"skills","label":"Keahlian","type":"multiple","options":["Node.js","Kotlin"]},{"id":"agree","label":"Setuju","type":"boolean","required":true}],"submitLabel":"Kirim"}</pre></article>
+<article class="card"><h3><code>contact_bundle</code></h3><pre>{"contacts":[{"name":"RKA Support","phone":"+628123456789"},{"name":"Developer","phone":"+628123456780"}]}</pre></article>
+<article class="card"><h3><code>game_card</code></h3><pre>{"title":"Puzzle Mini","category":"puzzle","html":"<!doctype html><html><body>...</body></html>"}</pre><p>HTML dibatasi 28 KB, hanya offline sandbox dan kategori puzzle/quiz/memory/learning/arcade.</p></article>
+<article class="card"><h3><code>poll_snapshot</code></h3><pre>{"question":"Pilihan?","totalVotes":5,"options":[{"text":"A","votes":3},{"text":"B","votes":2}]}</pre></article>
+<article class="card"><h3><code>sticker_pack_message</code></h3><pre>{"title":"Paket stiker","items":[{"mediaId":"MEDIA_ID_1","name":"hello.webp"}]}</pre></article>
+<article class="card"><h3><code>event_invitation</code></h3><pre>{"title":"Meetup","startsAt":"2026-12-01T10:00:00Z","endsAt":"2026-12-01T11:00:00Z","location":"Bekasi"}</pre></article>
+<article class="card"><h3><code>route_card</code></h3><pre>{"title":"Rute meetup","travelMode":"driving","stops":[{"label":"Stasiun A"},{"label":"Lokasi B","latitude":-6.2,"longitude":106.8}]}</pre></article>
+</div><p class="callout">`flow_message` mengumpulkan jawaban privat per anggota; `event_invitation` mendukung RSVP; `carousel_message` memakai aksi ID yang divalidasi server. Media pada gallery/sticker pack/carousel harus dimiliki pengirim. `poll_snapshot` hanya-baca.</p></section>
+<script>
+(async()=>{const response=await fetch('/developers/message-schema.json');if(!response.ok)throw new Error('schema unavailable');const schema=await response.json();const rows=schema.types||[];const q=document.getElementById('search'),status=document.getElementById('status'),list=document.getElementById('typeList'),count=document.getElementById('count');function draw(){const needle=q.value.trim().toLowerCase(),mode=status.value;const found=rows.filter(x=>(mode==='all'||x.status===mode)&&(x.type.toLowerCase().includes(needle)||x.description.toLowerCase().includes(needle)));count.textContent=found.length+' dari '+rows.length+' tipe';list.replaceChildren(...found.map(x=>{const el=document.createElement('article');el.className='type-row';const head=document.createElement('div');head.style.display='flex';head.style.justifyContent='space-between';head.style.gap='12px';const name=document.createElement('b');name.textContent=x.type;const pill=document.createElement('span');pill.className='pill '+(x.status==='sendable'?'ok':x.status==='schema_only'?'warn':'');pill.textContent=x.status;head.append(name,pill);const desc=document.createElement('p');desc.textContent=x.description;el.append(head,desc);return el;}));}q.addEventListener('input',draw);status.addEventListener('change',draw);draw();})().catch(e=>{document.getElementById('typeList').textContent='Schema tidak dapat dimuat: '+e.message;});
+</script></div><section class="panel"><h2>AI rich message families · v3.8.0</h2><p>Delapan tipe tambahan terinspirasi dari struktur Bot Prompt Suggestions, Bot Progress Indicator, Bot Sources, AI Media Collection, AI Reel Items, AI Artifacts, dan Event Response di WAProto. Payload di bawah adalah kontrak JSON RKA, bukan byte protobuf WhatsApp.</p><div class="grid"><article class="card"><h3><code>ai_prompt_suggestions</code></h3><p>1–8 prompt yang bisa dipilih pengguna. Klik saran akan mengirim prompt sebagai balasan.</p><pre>{"title":"Lanjutkan","suggestions":[{"promptId":"p1","prompt":"Beri contoh"}]}</pre></article><article class="card"><h3><code>ai_sources_card</code></h3><p>1–12 sumber HTTPS dengan judul, provider, sitasi, dan ringkasan.</p><pre>{"sources":[{"title":"Docs","url":"https://example.com"}]}</pre></article><article class="card"><h3><code>ai_media_collection</code></h3><p>Galeri 1–12 item gambar/video yang sudah diunggah oleh pengirim.</p><pre>{"items":[{"mediaId":"med_1","type":"image"}]}</pre></article><article class="card"><h3><code>ai_reel_collection</code></h3><p>Kumpulan video dengan judul, kreator, dan media ID video.</p><pre>{"reels":[{"title":"Demo","mediaId":"med_video_1"}]}</pre></article><article class="card"><h3><code>ai_artifact_card</code></h3><p>Kartu code, dokumen, tabel, chart, diagram, image, atau HTML. File harus media ID milik pengirim.</p><pre>{"title":"Chart","artifactType":"chart","content":"..."}</pre></article><article class="card"><h3><code>ai_progress_plan</code></h3><p>Rencana 1–12 langkah dengan status planned, executing, finished, atau failed.</p><pre>{"description":"Rencana","steps":[{"title":"Riset","status":"finished"}]}</pre></article><article class="card"><h3><code>ai_feedback_message</code></h3><p>Penilaian positive/negative terhadap pesan target di percakapan yang sama.</p><pre>{"targetMessageId":"msg_1","rating":"positive"}</pre></article><article class="card"><h3><code>event_response</code></h3><p>Respons going, not_going, atau maybe dengan 0–5 tamu tambahan.</p><pre>{"eventMessageId":"evt_1","response":"going"}</pre></article></div></section></main>
+<section class="panel"><h2>AI Rich Blocks · v3.8.0</h2><p>Delapan tipe baru untuk jawaban AI yang lebih visual dan interaktif. Semua tipe ini sudah masuk registry publik, validasi API, Bot SDK, HAWIYA, serta renderer Web dan Android.</p><div class="grid">
+<article class="card"><h3><code>ai_rich_map</code></h3><p>Peta dengan anotasi koordinat terstruktur.</p><pre>{"centerLatitude":-6.2,"centerLongitude":106.8,"annotations":[{"latitude":-6.21,"longitude":106.81,"title":"Titik A"}]}</pre></article>
+<article class="card"><h3><code>ai_rich_table</code></h3><p>Tabel AI responsif dengan hingga 31 baris.</p><pre>{"rows":[{"items":["Fitur","Status"],"isHeading":true},{"items":["Chat","Aktif"]}]}</pre></article>
+<article class="card"><h3><code>ai_rich_code</code></h3><p>Blok kode dengan bahasa dan metadata highlight.</p><pre>{"codeLanguage":"javascript","codeBlocks":[{"highlightType":"keyword","codeContent":"const x=42;"}]}</pre></article>
+<article class="card"><h3><code>ai_rich_latex</code></h3><p>Ekspresi matematika dengan fallback teks aman.</p><pre>{"expressions":[{"latexExpression":"a^2+b^2=c^2"}]}</pre></article>
+<article class="card"><h3><code>ai_image_grid</code></h3><p>Grid gambar dari media ID yang dimiliki pengirim.</p><pre>{"items":[{"mediaId":"MEDIA_ID_1","alt":"Diagram"}]}</pre></article>
+<article class="card"><h3><code>ai_inline_image</code></h3><p>Gambar inline dengan caption dan alignment.</p><pre>{"mediaId":"MEDIA_ID_1","alignment":"center","caption":"Diagram"}</pre></article>
+<article class="card"><h3><code>ai_dynamic_chart</code></h3><p>Grafik bar/line/pie dari angka tervalidasi.</p><pre>{"chartType":"bar","labels":["Jan","Feb"],"series":[{"name":"Aktif","values":[12,18]}]}</pre></article>
+<article class="card"><h3><code>study_quiz</code></h3><p>Kuis dengan jawaban privat per peserta.</p><pre>{"question":"6 × 7?","options":[{"id":"42","label":"42"},{"id":"36","label":"36"}],"answerMode":"single"}</pre></article>
+</div><p class="callout">SDK: <code>replyWithAiMap</code>, <code>replyWithAiTable</code>, <code>replyWithAiCode</code>, <code>replyWithAiLatex</code>, <code>replyWithAiImageGrid</code>, <code>replyWithAiInlineImage</code>, <code>replyWithAiChart</code>, dan <code>replyWithStudyQuiz</code>. Untuk batas field dan contoh lengkap, lihat <a href="/developers/ai-rich-blocks.html">AI Rich Blocks</a>.</p></section>
+<footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

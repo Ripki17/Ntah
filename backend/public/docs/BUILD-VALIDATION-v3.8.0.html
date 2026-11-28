@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>BUILD VALIDATION v3.8.0 · R,K,A CHAT</title><link rel="stylesheet" href="/developers/dev.css"><style>.doc-wrap{max-width:980px;margin:40px auto;padding:0 20px}.doc-panel{background:#101827;border:1px solid #263449;border-radius:18px;padding:clamp(22px,4vw,42px);color:#e8edf5;line-height:1.75}.doc-panel h1,.doc-panel h2,.doc-panel h3{line-height:1.25;color:#fff;margin-top:1.5em}.doc-panel h1{margin-top:0}.doc-panel code{background:#0a1220;padding:2px 6px;border-radius:6px}.doc-panel pre{background:#080d16;border:1px solid #263449;border-radius:12px;padding:16px;overflow:auto}.doc-panel pre code{padding:0;background:none}.doc-panel table{width:100%;border-collapse:collapse;display:block;overflow:auto}.doc-panel td,.doc-panel th{border:1px solid #2a3a51;padding:9px 12px;text-align:left}.doc-panel a{color:#78aaff}.back{display:inline-block;margin-bottom:18px}</style></head>
+<body><main class="doc-wrap"><a class="back" href="/developers/">← Developer Portal</a><article class="doc-panel"><h1>Build Validation — R,K,A CHAT v3.8.0</h1>
+<h2>Passed checks</h2>
+<ul>
+<li>Backend <code>npm run check</code>: passed.</li>
+<li>Backend <code>npm run test:unit</code>: <strong>169/169 passed</strong>.</li>
+<li>HAWIYA <code>npm run check</code>: passed.</li>
+<li>HAWIYA <code>npm test</code>: <strong>23/23 passed</strong>.</li>
+<li>Backend public schema: <strong>191 definitions</strong> (<code>137 sendable</code>, <code>36 schema_only</code>, <code>17 internal</code>, <code>1 server_only</code>).</li>
+<li>Backend ↔ HAWIYA registry parity: <strong>137/137 exact match</strong>; no missing or extra type.</li>
+<li>Android XML parse: <strong>161/161 valid</strong>, zero parse errors.</li>
+<li><code>backend/protocol/rka-message.proto</code> and <code>backend/public/protocol/rka-message.proto</code>: byte-identical copies.</li>
+<li>Release ZIP integrity and SHA-256: verified after packaging.</li>
+</ul>
+<h2>Not claimed / environment limitations</h2>
+<ul>
+<li>Android APK compilation was attempted with Gradle 8.13 but could not proceed because the build environment could not resolve <code>services.gradle.org</code> (<code>UnknownHostException</code>). No APK is claimed as produced.</li>
+<li><code>protoc</code> is not installed in the environment. The RKA <code>.proto</code> source was inspected and mirrored, but protobuf compiler validation is not claimed.</li>
+<li>Native end-to-end tests require a separate staging server and test accounts; they were not run against production.</li>
+<li>Production deployment, VPS changes, and Pterodactyl restart were not performed.</li>
+</ul>
+<h2>Source contract</h2>
+<p><code>backend/protocol/rka-message.proto</code> and <code>backend/public/protocol/rka-message.proto</code> are RKA-owned schema definitions. WAProto is used as a community-extracted feature reference, not as a wire-format compatibility promise.</p>
+</article></main></body></html>

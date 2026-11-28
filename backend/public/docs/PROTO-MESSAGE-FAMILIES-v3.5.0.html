@@ -1,0 +1,40 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proto Message Families v3.5.0</title><link rel="stylesheet" href="/developers/dev.css"></head><body><main class="wrap content"><article class="panel"><h1>Proto-inspired Message Families — v3.5.0</h1><h2>Prinsip kompatibilitas</h2><p>Referensi konsep: [WPPConnect WA-Proto](https://github.com/wppconnect-team/wa-proto) dan `WAProto.proto`. Repository tersebut menyatakan bahwa schema merupakan ekstraksi komunitas dari WhatsApp Web, bukan library koneksi atau otorisasi. RKA tidak mengirim byte WhatsApp; pesan dipertukarkan dengan JSON RKA dan didefinisikan ulang di `backend/protocol/rka-message.proto`.</p><h2>Tambahan v3.5.0</h2><pre class="table-source">| Type | Payload utama | Batas / perilaku |</pre><pre class="table-source">|---|---|---|</pre><pre class="table-source">| `music_message` | `title`, `artist`, `audioMediaId`, `songUri`, `artworkMediaId`, `lyrics[]` | Audio milik pengirim; URL eksternal hanya HTTPS; lirik bertanda waktu dibatasi |</pre><pre class="table-source">| `audio_sticker_message` | `stickerMediaId`, `audioMediaId`, `durationSeconds`, `waveform[]` | Audio pendek; media diverifikasi kepemilikannya |</pre><pre class="table-source">| `conditional_reveal_message` | `title`, `preview`, `revealText`, `revealLabel` | Batas karakter; tampilan spoiler lokal, bukan proteksi kriptografi |</pre><pre class="table-source">| `question_message` | `question`, `options[{id,label,replyText}]` | 2–8 opsi, ID unik, respons diproses sebagai aksi pilihan |</pre><pre class="table-source">| `comment_message` | `targetMessageId`, `text` | Target harus ada pada percakapan yang sama |</pre><pre class="table-source">| `status_prompt_message` | `title`, `prompt`, `hashtag`, `sampleMediaId`, `expiresAt` | Hashtag satu token; media contoh diverifikasi |</pre><pre class="table-source">| `motion_photo` | `stillMediaId`, `motionMediaId`, `durationSeconds`, `presentationOffsetMs` | Pasangan media berbeda; klip 0,5–10 detik |</pre><pre class="table-source">| `sticker_annotation` | `targetMediaId`, `annotations[{kind,x,y,width,height,...}]` | 1–20 layer; koordinat dalam persen 0–100; sticker media diverifikasi |</pre><pre class="table-source">| `question_response_message` | `questionMessageId`, `text`, `optionId` | Tautan ke pesan pertanyaan pada percakapan sama |</pre><pre class="table-source">| `status_question_answer_message` | `statusMessageId`, `statusOwnerId`, `text` | Jawaban status tertaut, batas teks 1200 karakter |</pre><pre class="table-source">| `status_quoted_message` | `originalStatusId`, `text`, `kind`, `thumbnailMediaId` | Jenis `question_answer`, `reshare`, atau `quote` |</pre><pre class="table-source">| `poll_add_option_message` | `pollMessageId`, `optionText`, `note` | Proposal saja; tidak mengubah poll sebelum disetujui lewat alur pemilik |</pre><h2>Contoh JSON</h2><h3>Motion photo</h3><pre><code>{
+  &quot;type&quot;: &quot;motion_photo&quot;,
+  &quot;chat_id&quot;: &quot;CHAT_ID&quot;,
+  &quot;payload&quot;: {
+    &quot;stillMediaId&quot;: &quot;MEDIA_STILL_ID&quot;,
+    &quot;motionMediaId&quot;: &quot;MEDIA_CLIP_ID&quot;,
+    &quot;durationSeconds&quot;: 3,
+    &quot;presentationOffsetMs&quot;: 0,
+    &quot;caption&quot;: &quot;Sore hari&quot;
+  }
+}</code></pre><h3>Question dan respons</h3><pre><code>{
+  &quot;type&quot;: &quot;question_message&quot;,
+  &quot;chat_id&quot;: &quot;CHAT_ID&quot;,
+  &quot;payload&quot;: {
+    &quot;question&quot;: &quot;Pilih tema berikut&quot;,
+    &quot;options&quot;: [
+      { &quot;id&quot;: &quot;blue&quot;, &quot;label&quot;: &quot;Blue&quot;, &quot;replyText&quot;: &quot;Saya pilih biru&quot; },
+      { &quot;id&quot;: &quot;graphite&quot;, &quot;label&quot;: &quot;Graphite&quot;, &quot;replyText&quot;: &quot;Saya pilih graphite&quot; }
+    ]
+  }
+}</code></pre><p>Respons membawa ID pertanyaan asal:</p><pre><code>{
+  &quot;type&quot;: &quot;question_response_message&quot;,
+  &quot;chat_id&quot;: &quot;CHAT_ID&quot;,
+  &quot;payload&quot;: {
+    &quot;questionMessageId&quot;: &quot;QUESTION_MESSAGE_ID&quot;,
+    &quot;optionId&quot;: &quot;blue&quot;,
+    &quot;text&quot;: &quot;Saya pilih biru&quot;
+  }
+}</code></pre><h3>Sticker annotation</h3><pre><code>{
+  &quot;type&quot;: &quot;sticker_annotation&quot;,
+  &quot;chat_id&quot;: &quot;CHAT_ID&quot;,
+  &quot;payload&quot;: {
+    &quot;targetMediaId&quot;: &quot;BASE_IMAGE_ID&quot;,
+    &quot;annotations&quot;: [
+      { &quot;kind&quot;: &quot;text&quot;, &quot;text&quot;: &quot;RKA&quot;, &quot;x&quot;: 14, &quot;y&quot;: 18, &quot;width&quot;: 20, &quot;height&quot;: 12 },
+      { &quot;kind&quot;: &quot;emoji&quot;, &quot;emoji&quot;: &quot;✨&quot;, &quot;x&quot;: 76, &quot;y&quot;: 20 },
+      { &quot;kind&quot;: &quot;sticker&quot;, &quot;stickerMediaId&quot;: &quot;STICKER_ID&quot;, &quot;x&quot;: 45, &quot;y&quot;: 68 }
+    ]
+  }
+}</code></pre><h2>SDK helper</h2><pre class="table-source">| Helper | Type |</pre><pre class="table-source">|---|---|</pre><pre class="table-source">| `replyWithMusic(payload)` | `music_message` |</pre><pre class="table-source">| `replyWithAudioSticker(mediaId, payload)` | `audio_sticker_message` |</pre><pre class="table-source">| `replyWithReveal(payload)` | `conditional_reveal_message` |</pre><pre class="table-source">| `replyWithQuestion(payload)` | `question_message` |</pre><pre class="table-source">| `replyWithComment(payload)` | `comment_message` |</pre><pre class="table-source">| `replyWithStatusPrompt(payload)` | `status_prompt_message` |</pre><pre class="table-source">| `replyWithMotionPhoto(payload)` | `motion_photo` |</pre><pre class="table-source">| `replyWithStickerAnnotation(payload)` | `sticker_annotation` |</pre><pre class="table-source">| `replyWithQuestionResponse(payload)` | `question_response_message` |</pre><pre class="table-source">| `replyWithStatusAnswer(payload)` | `status_question_answer_message` |</pre><pre class="table-source">| `replyWithStatusQuote(payload)` | `status_quoted_message` |</pre><pre class="table-source">| `replyWithPollOptionSuggestion(payload)` | `poll_add_option_message` |</pre><h2>Batas API</h2><p>Semua payload tetap melalui `validateMessageEnvelope`. API memeriksa ukuran, isi wajib, hubungan antar-pesan, rentang posisi, timestamp, serta kepemilikan media. Developer sebaiknya membaca `/developers/message-schema.json` untuk schema versi yang sedang dilayani.</p><p>Tipe internal seperti encrypted payload, key distribution, receipt, device sync, call signaling, dan history sync tidak boleh dipaksa menjadi pesan publik.</p></article></main></body></html>

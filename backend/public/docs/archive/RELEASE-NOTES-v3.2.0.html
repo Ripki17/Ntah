@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v3.2.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v3.2.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v3.2.0 — Developer Platform &amp; HAWIYA parity</h1>
+<h2>HAWIYA Native Bot v1.2.0</h2>
+<ul>
+<li>HAWIYA transport whitelist is parity-tested against all 77 publicly sendable R,K,A CHAT message types.</li>
+<li>The inbound adapter preserves each native <code>message_type</code>, the original payload, media ID, and reply context even when there is no legacy Baileys-shaped message equivalent.</li>
+<li><code>.menu</code> sends the illustrated JPEG banner and a grouped command list; <code>.aihelp</code> lists AI and utility commands.</li>
+<li>Gemini, Unlimited AI, Claude AI, PublicAI, FluxAI, YouTube Music search and OCR commands are routed before legacy commands.</li>
+<li>YouTube integration is search/official-link only. OCR requires a user-supplied public HTTPS image URL and DNS/IP validation.</li>
+</ul>
+<h2>Backend &amp; AI Assistant</h2>
+<ul>
+<li>Built-in R,K,A CHAT assistant now uses <code>RKA_AI_PROVIDER</code> with Gemini as default; supported conversational providers are <code>gemini</code>, <code>unlimited</code>, <code>claude</code>, and <code>publicai</code>.</li>
+<li><code>sessionsId</code> is maintained per user for Gemini.</li>
+<li>Timeout and response-size limits are applied; sensitive prompt text is not logged. Indonesian and English safety checks cover prompts and generated answers.</li>
+<li>Venice uncensored and audio download endpoints are intentionally not integrated. External provider contracts were supplied by the project owner and still require live deployment verification.</li>
+</ul>
+<h2>Admin Console</h2>
+<ul>
+<li>Adds API routes used by Android Admin for server config, notices, channel verification/deletion, bot verification/deletion, user verification/device listing/PIN reset, group verification, and invite reset.</li>
+<li>Admin routes remain protected by the existing <code>requireAdmin</code> role gate. The 27 API paths used by the Android Admin app were audited against backend routes.</li>
+<li>Android Admin now surfaces missing optional endpoint warnings and invalid/expired/non-admin session guidance.</li>
+</ul>
+<h2>Website &amp; Developer portal</h2>
+<ul>
+<li>Adds a Developers redirect in the public navigation and footer.</li>
+<li>Replaces old portal with a new <code>/developers/</code> portal, quick start, API reference, message schema explorer, and AI provider guide.</li>
+<li>Generates <code>.html</code> versions of public Markdown documentation and adds an HTML archive for project-level Markdown notes.</li>
+</ul>
+<h2>Version metadata</h2>
+<ul>
+<li>Backend: 3.2.0</li>
+<li>Android client source: versionCode 320 / versionName 3.2.0</li>
+<li>Admin Android source: versionCode 263 / versionName 2.6.3</li>
+<li>HAWIYA Native: 1.2.0</li>
+</ul>
+<p>This deliverable is source-only. Do not treat it as a built or signed APK unless the Gradle release task completes separately.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST RESULTS v2.9.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>TEST RESULTS v2.9.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Test results — v2.9.0</h1>
+<h2>Automated checks completed</h2>
+<ul>
+<li>Backend syntax/check: PASS.</li>
+<li>Backend unit tests: <strong>119 passed, 0 failed</strong>.</li>
+<li>HAWIYA syntax/check: PASS.</li>
+<li>HAWIYA unit tests: <strong>10 passed, 0 failed</strong>.</li>
+<li>Integration harness syntax: PASS.</li>
+<li>Android resource XML parsing: <strong>144 valid XML files</strong>.</li>
+<li>Updated <code>Net.kt</code> Kotlin grammar probe: no parser diagnostics; Android SDK, OkHttp/AndroidX dependencies and project type checking are not available from this probe.</li>
+</ul>
+<h2>Integration cases added but not executed</h2>
+<ul>
+<li>Two native users + Web JWT session list.</li>
+<li>Native 2 MiB resumable upload over multiple chunks.</li>
+<li>Repeated identical chunk is accepted idempotently.</li>
+<li>Media can be opened by the other conversation member after upload completion.</li>
+<li>Individual device revocation closes the native socket immediately.</li>
+<li>Logout-all invalidates the Web JWT and all remaining sessions.</li>
+</ul>
+<p>These cases are in <code>backend/tests/native-integration.mjs</code>. They require a disposable staging environment and explicit <code>ALLOW_NATIVE_INTEGRATION_TESTS=yes</code>; the harness was not run against production or a live staging server in this session.</p>
+<h2>Unavailable checks</h2>
+<ul>
+<li>Android release Kotlin compilation and APK build (Gradle distribution DNS failure).</li>
+<li>Two physical Android devices and a browser doing real-time message/media interoperability.</li>
+<li>FCM provider sends with a valid service-account key and device push tokens.</li>
+<li>LiveKit SFU audio/video quality, TURN fallback and screen sharing on real networks.</li>
+<li>Payment provider webhooks, refunds and settlement (no provider integration exists in this source package).</li>
+</ul>
+<p>Do not infer live integration success from unit tests or source inspection.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

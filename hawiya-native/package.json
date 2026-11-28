@@ -1,0 +1,47 @@
+{
+  "name": "rka-hawiya-native-bot",
+  "version": "1.12.0",
+  "description": "HAWIYA native R,K,A CHAT Bot API runtime with synchronized public message registry, reaction/poll actions, and declarative extension helpers.",
+  "main": "rka-native-index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node rka-native-index.js",
+    "test": "node --test test/*.test.cjs",
+    "check": "node --check rka-native-index.js && node --check kurezamd.js && node --check settings.js && node --check lib/rka-chat-client.cjs && node --check lib/rka-transport.cjs && node --check lib/rka-message-adapter.cjs && node --check lib/rka-rich-builder.cjs && node --check lib/token-vault.cjs && node --check lib/pairing-prompt.cjs && node --check lib/command-policy.cjs && node --check scripts/check-api.cjs && node --check lib/rka-message-adapter.cjs && node --check lib/native-menu.cjs && node --check lib/native-ai-router.cjs && node --check lib/rka-ai-providers.cjs && node --check plugins/ai/rka-providers.js",
+    "check:api": "node scripts/check-api.cjs"
+  },
+  "keywords": [
+    "rka-chat",
+    "native-bot",
+    "hawiya",
+    "pterodactyl"
+  ],
+  "author": "Kureza MD",
+  "license": "MIT",
+  "dependencies": {
+    "@hapi/boom": "^10.0.0",
+    "@napi-rs/canvas": "^1.0.13",
+    "awesome-phonenumber": "^4.4.0",
+    "axios": "^1.19.0",
+    "chalk": "^4.1.2",
+    "cheerio": "^1.0.0-rc.12",
+    "file-type": "^16.5.4",
+    "fluent-ffmpeg": "^2.1.2",
+    "form-data": "^4.0.4",
+    "human-readable": "^0.2.1",
+    "jimp": "^0.22.12",
+    "moment-timezone": "^0.5.43",
+    "mongoose": "^7.3.4",
+    "node-cache": "^5.1.2",
+    "node-fetch": "^2.6.11",
+    "node-os-utils": "^1.3.7",
+    "node-webpmux": "^3.1.7",
+    "sharp": "^0.32.6",
+    "yt-search": "^2.13.1",
+    "ffmpeg-static": "^5.2.0",
+    "dotenv": "^16.4.7"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+-keep class org.webrtc.** { *; }
+-dontwarn org.webrtc.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-keep class com.rkaexploit.app.databinding.** { *; }

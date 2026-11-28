@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST RESULTS v2.8.3 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>TEST RESULTS v2.8.3</h1></header><main class="wrap"><article class="panel markdown"><h1>Test results — v2.8.3</h1>
+<h2>Backend</h2>
+<ul>
+<li><code>npm run check</code> — PASS.</li>
+<li><code>npm run test:unit</code> — <strong>104 passed, 0 failed</strong>.</li>
+<li>Coverage includes Personal Inbox validation, thread reply policy, resumable upload chunk sizing/ordering, message schema, Rich interaction authorization, privacy, conversation preferences, notification queue policy, FCM/ICE-related policy, scheduled messages, communities, bot pairing, and related modules.</li>
+</ul>
+<h2>Static source checks</h2>
+<ul>
+<li>Web <code>app.js</code> is included in <code>npm run check</code> — PASS.</li>
+<li>Modified Android layouts and existing app XML resources were parsed with Python XML parser — see <code>BUILD-VALIDATION-v2.8.3.md</code>.</li>
+<li>Release metadata: backend package version 2.8.3; Android client versionName 2.8.3 / versionCode 284.</li>
+</ul>
+<h2>Android build</h2>
+<ul>
+<li>Attempted: <code>./gradlew :app:compileReleaseKotlin --no-daemon --stacktrace</code>.</li>
+<li>Result: BLOCKED at wrapper download because <code>services.gradle.org</code> resolves to <code>UnknownHostException</code> in this environment.</li>
+<li>Android compilation: NOT VERIFIED.</li>
+<li>APK: NOT PRODUCED.</li>
+</ul>
+<h2>Integration / staging</h2>
+<ul>
+<li>Live two-account Android/Web test: NOT RUN.</li>
+<li>Real FCM device delivery: NOT RUN; Firebase credentials are not bundled.</li>
+<li>TURN/SFU multi-network call test: NOT RUN.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

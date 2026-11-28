@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.1.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.1.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.1.0 — source foundation release notes</h1>
+<h2>Added</h2>
+<ul>
+<li>Per-account Android SharedPreferences, SQLite, media, avatar, interactive-message cache, and channel notification/read-state namespaces.</li>
+<li>Guest-to-email account upgrade with OTP; permanent account registration/login and email OTP recovery.</li>
+<li>Account session versioning and native device reactivation after a successful email/password re-login.</li>
+<li>Browser Web Client with email auth, exact user lookup, direct chats, media uploads, image/PDF previews, basic location sharing, <code>@username</code>/<code>@user-id</code> profile previews, invite links and reporting.</li>
+<li>Native Android mention links that show a profile preview and ask before adding a contact.</li>
+<li>Hashed group invite codes with expiry, usage limits, revocation and admin-only creation.</li>
+<li>Moderation categories in Android, Web and native protocol, limited submitted-message evidence, moderator-controlled user tags and appeal endpoints.</li>
+<li>R,K,A-specific bot SDK/template documentation.</li>
+<li>Admin Android moderation tag editor.</li>
+<li>SHA-256 validation in Android APK updater when a checksum is provided.</li>
+<li>AES-256-GCM encrypted backup/restore scripts for backend data and media.</li>
+</ul>
+<h2>Security notes</h2>
+<ul>
+<li>No covert admin endpoint for browsing all private message history.</li>
+<li>No automatic accusation tags based solely on report volume.</li>
+<li>E2EE is not implemented; do not claim it is.</li>
+<li>Web browser QR linking is not implemented yet; users can sign in with their permanent email account.</li>
+</ul>
+<h2>Validation</h2>
+<ul>
+<li>Backend JavaScript syntax checks passed.</li>
+<li>Android compilation, device runtime QA, SMTP integration, and full server integration test remain unverified in the available environment.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATUS v2.3.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STATUS v2.3.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.3.0 — implementation &amp; QA status</h1>
+<h2>Included in this source bundle</h2>
+<ul>
+<li>Liquid Glass-inspired interface treatments across Android Client, Admin Android, and Web Client. Web browsers use backdrop blur when supported; native Android uses layered translucent gradients, specular strokes, rounded surfaces, and elevation rather than expensive live background blur.</li>
+<li>Custom wallpaper import applies EXIF orientation, stores the file in the active account's private files directory, and offers center-crop, fit-whole-image, and stretch modes.</li>
+<li>Custom message and incoming voice/video-call ringtones use Android's ringtone picker. Each sound URI maps to a distinct notification channel because Android channel sound settings cannot be changed after channel creation. Users may also adjust the channel in Android system notification settings.</li>
+<li>Text stories accept optional track title, artist, and HTTPS links from Apple Music, Spotify, YouTube Music, YouTube, or youtu.be. Playback opens the provider link; the app does not stream or redistribute music audio.</li>
+<li>Mutual daily streaks in 1:1 chats. Both participants must send a message on the same Jakarta calendar day. Group and bot conversations are excluded. Streak state is restored during authenticated sync and broadcast only to the two participants.</li>
+<li>Android client/admin app versionCode 230 and versionName 2.3.0. SQLite migration v8→v9 adds story track metadata without dropping old rows.</li>
+</ul>
+<h2>Checks completed in this environment</h2>
+<ul>
+<li><code>cd backend &amp;&amp; npm run check</code>: PASS (JavaScript syntax checks).</li>
+<li><code>cd backend &amp;&amp; npm run test:unit</code>: PASS (9 tests, including streak timezone, mutual completion, consecutive-day logic, membership isolation, and sync restore state).</li>
+<li>XML well-formedness scan: PASS (all Android XML resources parsed successfully).</li>
+<li>ZIP and SHA-256 integrity: generated and verified after packaging.</li>
+</ul>
+<h2>Checks not completed / blockers</h2>
+<ul>
+<li><code>backend/npm run test:integration</code>: NOT RUN TO COMPLETION. It exits because npm dependency <code>ws</code> is not installed in this environment (<code>ERR_MODULE_NOT_FOUND</code>). Run <code>npm install</code> in <code>backend/</code>, then repeat integration tests on a staging server.</li>
+<li>Android Gradle assemble: NOT RUN TO COMPLETION. The wrapper tried to download Gradle 8.13 from <code>services.gradle.org</code>, but DNS/network access is unavailable in this environment. No APK is included or claimed to be built.</li>
+<li>No physical-device or emulator smoke tests were possible here. Ringtone playback, picker compatibility, wallpaper rendering on different aspect ratios, story-link handoff, multi-device streak sync, and crash behavior still require device QA.</li>
+</ul>
+<h2>Release cautions</h2>
+<ul>
+<li>Keep the original Android signing key and increment versionCode for future releases.</li>
+<li>Back up production backend data before deployment; test restore on staging.</li>
+<li>This is a source update, not a verified production APK. Do not label it zero-crash until client/admin builds and device QA pass.</li>
+<li>Story music stores metadata and a provider link only; it does not include or host licensed music files.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

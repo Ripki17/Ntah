@@ -1,0 +1,29 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEPLOY QUICKSTART v2.9.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>DEPLOY QUICKSTART v2.9.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Deploy R,K,A CHAT v2.9.0</h1>
+<h2>1. Back up and stop</h2>
+<p>Stop the existing backend process first. Back up the full <code>DATA_DIR</code> (database snapshot, media files, and upload chunks), the current source, and PostgreSQL if enabled. Preserve <code>.env</code>, SMTP credentials, Firebase service-account configuration, <code>JWT_SECRET</code>, admin credentials, and the Android signing keystore separately.</p>
+<h2>2. Replace source safely</h2>
+<p>Upload the v2.9.0 source contents over the existing application source. Do <strong>not</strong> overwrite the existing <code>DATA_DIR</code>, <code>.env</code>, media directory, Firebase service-account file, or signing keystore with sample/default files. Keep the same <code>DATA_DIR</code> path. Ensure Node.js 20 or newer is used.</p>
+<h2>3. Install and validate backend</h2>
+<p>From <code>backend/</code>:</p>
+<pre><code class="language-bash">npm install
+npm run check
+npm run test:unit
+npm start
+</code></pre>
+<p>The release should report 119/119 unit tests passing. If PostgreSQL is enabled, keep exactly one backend writer for this snapshot persistence adapter. It is not yet a normalized multi-writer database schema.</p>
+<h2>4. Verify health and security controls</h2>
+<p>Open <code>/api/health</code>, sign in through Web, then open <strong>Perangkat</strong>. Check that the current Web session and active linked Android device appear. In staging, revoke a test device and confirm it is disconnected; test logout-all with a second test account. Do not test account-wide revocation on the production owner account first.</p>
+<h2>5. Verify resumable uploads in staging</h2>
+<p>Send a file larger than 2 MiB from Android. Interrupt the network after a chunk, reconnect, and retry. The server should resume at <code>nextIndex</code>, accept an identical chunk retry, reject a conflicting chunk, and allow the recipient to download the completed media. Keep <code>DATA_DIR/uploads</code> writable by the backend account; chunk directories use restricted permissions and expire after 24 hours.</p>
+<h2>6. Android build and release</h2>
+<p>The source sets <code>versionCode 290</code> and <code>versionName 2.9.0</code>. Build <code>:app:assembleRelease</code> in Android Studio or CI with Gradle 8.13 and dependencies reachable. Sign with the <strong>same keystore</strong> used by installed R,K,A CHAT builds. The APK is not included in this package because the local Gradle wrapper download was blocked by DNS. Validate login, upload/resume, Inbox, threads, search, chat, calls, and notifications on two actual devices before release.</p>
+<h2>7. External services still required</h2>
+<ul>
+<li>SMTP for email OTP and account recovery.</li>
+<li>FCM service account and matching Firebase Android app config for push delivery.</li>
+<li>LiveKit SFU with public WSS/media ports and TURN strategy for group calls.</li>
+<li>A real payment provider before accepting paid orders; current order records are not payment transactions.</li>
+<li>Object storage/CDN before scaling media beyond local disk.</li>
+</ul>
+<p>Do not advertise production E2EE until client-side Signal Protocol implementation, encrypted attachments, key recovery, cross-device interoperability and independent security review are complete.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

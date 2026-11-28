@@ -1,0 +1,5 @@
+# Optional release signing properties. Copy to release.properties and fill your own values.
+storeFile=keystore/rka-chat-release.jks
+storePassword=CHANGE_ME
+keyAlias=rka_chat
+keyPassword=CHANGE_ME

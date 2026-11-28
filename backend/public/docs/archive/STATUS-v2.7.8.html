@@ -1,0 +1,66 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATUS v2.7.8 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STATUS v2.7.8</h1></header><main class="wrap"><article class="panel markdown"><h1>Status v2.7.8</h1>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Rich card / carousel</td>
+  <td>Server-declared action IDs; callbacks, HTTPS links, copy and reply actions; persisted selection/counters</td>
+</tr>
+<tr>
+  <td>Poll / event / form</td>
+  <td>Vote and RSVP shared state; private form responses per participant</td>
+</tr>
+<tr>
+  <td>Quiz / survey / feedback</td>
+  <td>Server validation; private participant answers/scores/comments; aggregate counts only</td>
+</tr>
+<tr>
+  <td>Reminder</td>
+  <td>Per-member acknowledgement and snooze state; no scheduled push delivery claimed</td>
+</tr>
+<tr>
+  <td>Task / checklist</td>
+  <td>Shared add/toggle/assignment and creator-only delete/close</td>
+</tr>
+<tr>
+  <td>Catalog / order</td>
+  <td>Per-user carts, payload-defined prices, buyer/seller role transitions; no payment gateway</td>
+</tr>
+<tr>
+  <td>Media</td>
+  <td>Album/file-bundle ownership and message-scoped access checks; Web/native media rendering</td>
+</tr>
+<tr>
+  <td>Code / table / map / rich-text / link preview</td>
+  <td>Dedicated Web and Android composer/renderer paths; payload validation added</td>
+</tr>
+<tr>
+  <td>Form response privacy</td>
+  <td>Direct and nested public sends rejected; private response endpoint remains per member</td>
+</tr>
+<tr>
+  <td>Backend syntax check</td>
+  <td>Passed</td>
+</tr>
+<tr>
+  <td>Backend unit tests</td>
+  <td>58/58 passed</td>
+</tr>
+<tr>
+  <td>Two-account live staging</td>
+  <td>Not verified: no staging server attached; default localhost connection failed</td>
+</tr>
+<tr>
+  <td>Android Gradle build</td>
+  <td>Not verified: Gradle 8.13 distribution DNS resolution failed</td>
+</tr>
+</tbody>
+</table>
+<h2>Remaining production gates</h2>
+<p>Payment processing; reminder push scheduling; E2EE/key exchange; live-location streams; WebRTC media transport with TURN/SFU; device/history sync; full server authorization for role-specific group/channel announcements/invites; and live Android-Web two-account tests on staging. Internal Proto control-plane messages remain unavailable as public chat messages by design.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

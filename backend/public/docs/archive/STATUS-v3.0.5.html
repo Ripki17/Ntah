@@ -1,0 +1,26 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATUS v3.0.5 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STATUS v3.0.5</h1></header><main class="wrap"><article class="panel markdown"><h1>v3.0.5 implementation status</h1>
+<h2>Implemented in this source package</h2>
+<ul>
+<li>Shared Rich presentation contract is generated for public user-visible message types and legacy messages can be normalized without changing their semantic type.</li>
+<li>Ordinary plaintext messages automatically use the Web Rich text renderer and Android Rich text binder.</li>
+<li>Web rich text formatting escapes user input before emitting markup, supports inline styles, headings, quotes, bullet lists, URL linking, and existing handle lookup.</li>
+<li>Android message rows show one shared <code>RKA · KIND</code> header while keeping purpose-built media, interactive, and structured content renderers.</li>
+<li>REST message history responses and generic realtime message events strip view-once text from the recipient's duplicate Rich presentation metadata.</li>
+<li>Encrypted messages receive no plaintext Rich presentation; Web displays an opaque secure-message placeholder.</li>
+<li>Server runtime schema, static developer schema, backend <code>.env.example</code>, and release documentation are updated for the active backend origin.</li>
+<li>Android <code>server.properties</code> contains the supplied HTTPS base URL.</li>
+</ul>
+<h2>Carried forward from v3.0.0</h2>
+<p>Messaging, recurring scheduling, edit revisions, multiple pinning, folders, unread filters, privacy-aware forwarding, drafts, transcription routes; public handles, mutual discovery, channel discovery, events, RSVPs, LiveKit audio-room foundations; sticker packs, GIF/FFmpeg tools, media albums, document preview/version APIs; HAWIYA native runtime.</p>
+<h2>Not verified / still external</h2>
+<ul>
+<li>Gradle/Kotlin compilation and signed APK: blocked because Gradle 8.13 could not be downloaded (<code>UnknownHostException: services.gradle.org</code>).</li>
+<li>Live backend health endpoint, CORS and WebSocket: DNS to <code>rkachat.rkadesignpanel.my.id</code> could not be resolved from this environment. Do not interpret this as proof the host is down.</li>
+<li>Two-account Android/Web staging and real device tests.</li>
+<li>E2EE full client protocol (Signal Protocol/Double Ratchet), encrypted backup/recovery, independent security audit.</li>
+<li>PostgreSQL relational migration and multi-writer deployment; object storage/CDN; production TURN/SFU; FCM sender credentials; third-party Tenor/transcription integrations.</li>
+<li>Some advanced Proto types still rely on a safe generic renderer where a dedicated control-specific UI is not present.</li>
+</ul>
+<h2>Compatibility note</h2>
+<p>Presentation metadata is additive. The semantic message type and existing native wire codes remain unchanged. Existing records are normalized in memory; this release does not rewrite the user's message database.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

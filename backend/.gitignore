@@ -1,0 +1,12 @@
+node_modules/
+.env
+/data/*
+!/data/.gitkeep
+npm-debug.log*
+
+# Never publish FCM private service-account credentials.
+*fcm-service-account*.json
+service-account*.json
+
+# Encrypted operational backups must never be committed.
+backups/

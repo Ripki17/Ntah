@@ -1,0 +1,65 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.6.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.6.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.6.0 — Release Notes</h1>
+<h2>Fokus rilis</h2>
+<p>Peningkatan fitur komunitas ala Discord yang bekerja pada backend, Web Client, dan Android Client. Admin Android dan seluruh fondasi chat dari versi sebelumnya tetap dibundel.</p>
+<h2>Fitur/implementasi baru</h2>
+<ol>
+<li><p><strong>Community Events &amp; RSVP</strong></p>
+<ul>
+<li>REST endpoints untuk list/create/update/cancel dan RSVP.</li>
+<li>Validasi rentang waktu, panjang teks, status, serta durasi maksimum tujuh hari.</li>
+<li>UI Web dan Android untuk daftar, membuat, RSVP, dan membatalkan event.</li>
+</ul>
+</li>
+<li><p><strong>Stage Channels</strong></p>
+<ul>
+<li>Tipe channel <code>stage</code> dengan izin <code>connectVoice</code>, <code>speak</code>, dan <code>manageStage</code>.</li>
+<li>Audience dapat masuk SFU sebagai listener tanpa mikrofon.</li>
+<li>Speaker meminta bicara; moderator dapat approve/deny.</li>
+<li>LiveKit token menetapkan <code>canPublish</code> dari permission/channel overwrite dan status persetujuan.</li>
+<li>Bug fix: <code>speak</code> tidak lagi dihitung tanpa channel overwrite saat auto-approve; pesan teks ditolak di stage channel.</li>
+</ul>
+</li>
+<li><p><strong>Community AutoMod</strong></p>
+<ul>
+<li>Rule <code>keyword</code>, <code>links</code>, <code>mention_spam</code>, <code>caps_ratio</code>, <code>repeated_message</code>.</li>
+<li>Aksi <code>block</code> atau <code>flag</code>, moderation queue, dismiss/remove, dan audit log.</li>
+<li>Evaluasi hanya terjadi saat pesan baru dikirim pada workspace channel; bukan scanning DM atau riwayat privat.</li>
+</ul>
+</li>
+<li><p><strong>Bot Marketplace Reviews</strong></p>
+<ul>
+<li>Rating 1–5, komentar dibatasi panjangnya, dan satu review per pemasang/bot.</li>
+<li>Marketplace API menampilkan nilai rata-rata dan jumlah review.</li>
+</ul>
+</li>
+<li><p><strong>Group SFU parity improvements</strong></p>
+<ul>
+<li>Web group room menambahkan screen-share toggle untuk peserta yang berhak publish.</li>
+<li>Android stage listener tidak perlu memberikan izin mikrofon untuk sekadar mendengar.</li>
+</ul>
+</li>
+</ol>
+<h2>Perbaikan keamanan</h2>
+<ul>
+<li>Stage permission menggunakan channel overwrite untuk menentukan kelayakan publish.</li>
+<li><code>canPublish</code> dibuat eksplisit pada LiveKit token; pendengar stage memperoleh token subscribe-only.</li>
+<li>AutoMod queue hanya dapat diakses anggota dengan <code>manageAutomod</code>.</li>
+<li>Perubahan moderator direkam di audit log.</li>
+</ul>
+<h2>Pemeriksaan yang dijalankan</h2>
+<ul>
+<li><code>npm run check</code>: lulus.</li>
+<li><code>npm run test:unit</code>: 26/26 lulus.</li>
+<li>Pemeriksaan parse XML Android dan pemeriksaan ID HTML: lihat <code>STATUS-v2.6.0.md</code>.</li>
+</ul>
+<h2>Batasan yang belum selesai</h2>
+<ul>
+<li>E2EE produksi, termasuk ratchet, key verification, multi-device key management, attachment encryption, dan recovery: belum tersedia.</li>
+<li>Migrasi PostgreSQL relasional penuh dan multi-writer: belum tersedia; masih JSONB compatibility snapshot satu writer.</li>
+<li>Native Android group screen sharing: belum tersedia.</li>
+<li>LiveKit real-device/network interop dan kapasitas SFU: belum disertifikasi.</li>
+<li>Bot marketplace belum menjalankan arbitrary third-party code dalam sandbox; inline results adalah katalog hasil bot yang dipublikasikan melalui API.</li>
+<li>Fitur proprietary/berskala besar dari WhatsApp, Telegram, dan Discord tidak seluruhnya direplikasi.</li>
+</ul>
+<p>Rilis ini adalah source development bundle, bukan APK yang sudah dikompilasi dan bukan pernyataan parity 100%.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

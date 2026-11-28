@@ -1,0 +1,6 @@
+R,K,A CHAT v3.4.0 source package
+Includes backend v3.4.0 with restored DB/media, Android Client source v3.4.0, Admin Android source v2.6.5, HAWIYA Native Bot v1.4.0, Bot SDK v1.1.0, expanded public message registry, Bot SDK helpers, RKA protobuf schema, developer portal and HTML documentation.
+Public message registry: 109 sendable / 163 schema definitions (36 schema-only, 17 internal, 1 server-only).
+No APK is built or included. No active .env, signing key, service-account secret, or HAWIYA token vault is included.
+Preserve production .env, signing key and data directory before deployment.
+RKA's protobuf is an independent schema; it is not wire-compatible with WhatsApp.

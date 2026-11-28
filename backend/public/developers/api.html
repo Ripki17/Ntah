@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><meta name="description" content="Endpoint HTTPS, struktur request, otorisasi, media, message payload, webhook, dan error response untuk integrasi R,K,A CHAT."><title>Bot REST API · R,K,A CHAT Developers</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/proto-message-families.html">Proto families</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">REFERENCE</div><h1>Bot API yang eksplisit dan terukur.</h1><p>Endpoint HTTPS, struktur request, otorisasi, media, message payload, webhook, dan error response untuk integrasi R,K,A CHAT.</p><div class="actions"><a class="btn" href="/developers/quickstart.html">Mulai membuat bot</a><a class="btn secondary" href="/developers/api.html">Jelajahi API</a></div></header><main class="wrap layout"><aside class="side"><strong>Dokumentasi developer</strong><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">Bot REST API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/proto-message-families.html">Proto families</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/docs/RKA-BOT-API.html">API reference HTML</a><a href="/docs/archive/">Dokumentasi arsip</a><a href="/protocol/rka-message.proto">RKA protobuf</a></aside><div class="content"><section class="panel"><h2>Base URL & autentikasi</h2><pre>https://rkachat.rkadesignpanel.my.id</pre><p>Semua endpoint bot yang memerlukan otorisasi menggunakan:</p><pre>Authorization: Bearer BOT_TOKEN
+Accept: application/json</pre><p>Token bot berbeda dari password, access token akun pengguna, dan kode pairing. Jangan pernah kirim token ke frontend browser.</p></section>
+<section class="panel"><h2>Endpoint reference</h2><div class="table-wrap"><table><thead><tr><th>Method</th><th>Path</th><th>Fungsi</th><th>Auth</th></tr></thead><tbody>
+<tr><td>POST</td><td><code>/api/bot/v1/pair</code></td><td>Tukar kode pairing sekali pakai menjadi token</td><td>Kode pair</td></tr>
+<tr><td>GET</td><td><code>/api/bot/v1/me</code></td><td>Profil bot dan ownerId</td><td>Bot token</td></tr>
+<tr><td>GET</td><td><code>/api/bot/v1/schema</code></td><td>Schema dan capability message types</td><td>Bot token</td></tr>
+<tr><td>GET</td><td><code>/api/bot/v1/updates</code></td><td>Polling update DM, offset, limit</td><td>Bot token</td></tr>
+<tr><td>POST</td><td><code>/api/bot/v1/sendMessage</code></td><td>Kirim teks</td><td>Bot token</td></tr>
+<tr><td>POST</td><td><code>/api/bot/v1/media</code></td><td>Upload raw media bytes</td><td>Bot token</td></tr>
+<tr><td>POST</td><td><code>/api/bot/v1/sendMedia</code></td><td>Kirim media uploaded dengan media_id</td><td>Bot token</td></tr>
+<tr><td>POST</td><td><code>/api/bot/v1/sendStructuredMessage</code></td><td>Kirim tipe pesan sesuai validator</td><td>Bot token</td></tr>
+<tr><td>GET</td><td><code>/api/bot/v1/media/:id</code></td><td>Unduh media jika bot memiliki akses</td><td>Bot token</td></tr>
+<tr><td>POST</td><td><code>/api/bot/v1/setWebhook</code></td><td>Aktifkan/nonaktifkan webhook</td><td>Bot token</td></tr>
+<tr><td>GET</td><td><code>/api/bot/v1/webhook</code></td><td>Status webhook</td><td>Bot token</td></tr>
+<tr><td>PATCH</td><td><code>/api/bot/v1/profile</code></td><td>Ubah visibility/description/name</td><td>Bot token</td></tr>
+<tr><td>PUT</td><td><code>/api/bot/v1/inlineResults</code></td><td>Atur inline results (maks 30)</td><td>Bot token</td></tr>
+</tbody></table></div></section>
+<section class="panel"><h2>Contoh: kirim teks (cURL)</h2><pre>curl -X POST \
+  -H "Authorization: Bearer $BOT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"chat_id":"USER_ID","text":"Halo dari bot!"}' \
+  "https://rkachat.rkadesignpanel.my.id/api/bot/v1/sendMessage"</pre><h3>Contoh: kirim rich card (Node.js)</h3><pre>await bot.sendStructuredMessage({
+  chat_id: userId,
+  type: 'rich_card',
+  payload: {
+    title: 'Status layanan',
+    body: 'Semua layanan beroperasi.',
+    actions: [{ id: 'details', text: 'Detail' }]
+  }
+});</pre></section>
+<section class="panel"><h2>Contoh: upload gambar</h2><pre>curl -X POST \
+  -H "Authorization: Bearer $BOT_TOKEN" \
+  -H "Content-Type: application/octet-stream" \
+  -H "X-Content-Type: image/jpeg" \
+  -H "X-File-Name: photo.jpg" \
+  --data-binary @photo.jpg \
+  "https://rkachat.rkadesignpanel.my.id/api/bot/v1/media"</pre><p>Gunakan <code>result.media_id</code> dari response pada request <code>sendMedia</code> atau <code>sendStructuredMessage</code>. File harus memakai MIME allowlist server. Media tidak bisa dipakai bot lain hanya dengan menyalin ID.</p></section>
+<section class="panel"><h2>Contoh: structured poll</h2><pre>curl -X POST \
+  -H "Authorization: Bearer $BOT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"chat_id":"USER_ID","type":"poll","payload":{"question":"Pilih topik berikutnya","options":["AI","Game","Belajar"],"allowMultiple":false}}' \
+  "https://rkachat.rkadesignpanel.my.id/api/bot/v1/sendStructuredMessage"</pre><p>Schema validator membatasi payload maksimal 64 KB dan menerapkan validasi field per tipe. Lihat <a href="/developers/message-types.html">message type explorer</a>.</p></section>
+<section class="panel"><h2>Response & error handling</h2><pre>{"ok":true,"result":{"message_id":"msg_...","chat":{"id":"USER_ID"},"type":"text"}}</pre><ul><li><code>400</code> body, type, payload, atau parameter tidak valid.</li><li><code>401</code> token tidak valid/kedaluwarsa.</li><li><code>403</code> user belum memulai DM dengan bot atau akses ditolak.</li><li><code>404</code> media/resource tidak ditemukan atau bukan milik bot.</li><li><code>413</code> media terlalu besar.</li><li><code>415</code> MIME media tidak diizinkan.</li><li><code>429</code> batas request/pairing tercapai.</li><li><code>5xx</code> kesalahan server; retry dengan backoff, jangan retry POST pairing.</li></ul></section></div><h2>Authenticated domain actions · v3.9.5</h2><p>Endpoint berikut memakai sesi pengguna, bukan token Bot API: <code>POST/DELETE /api/messages/:id/pin</code>, <code>GET /api/conversations/:id/pins</code>, <code>POST /api/statuses/:id/like</code>, <code>PATCH /api/conversations/:id/settings</code>, dan <code>PATCH /api/conversations/:id/group</code>. Pin grup hanya dapat dilakukan owner/admin, maksimal tiga pesan, dan pesan view-once/terenkripsi/terhapus ditolak. Event <code>pin_event</code> dibuat server, bukan dikirim sebagai pesan bot.</p></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

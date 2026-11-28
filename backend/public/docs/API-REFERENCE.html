@@ -1,0 +1,357 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>API REFERENCE · R,K,A CHAT Docs</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">R,K,A CHAT DOCUMENTATION</div><h1>API REFERENCE</h1><p>Dokumentasi proyek R,K,A CHAT. Gunakan schema/API runtime yang sesuai dengan versi backend yang terpasang.</p></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT API — v2.4.0</h1>
+<p>Base URL: <code>https://your-domain.example</code></p>
+<p>All endpoints below are HTTPS-only in production. JSON endpoints use <code>Content-Type: application/json</code>. JWT-protected endpoints require <code>Authorization: Bearer &lt;jwt&gt;</code>. Android native-media and native-upgrade routes use <code>Authorization: Bearer &lt;userId&gt;:&lt;nativeToken&gt;:&lt;deviceId&gt;</code>.</p>
+<h2>Account lifecycle</h2>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Endpoint</th>
+  <th>Auth</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/register/request</code></td>
+  <td>None</td>
+  <td>Request email OTP; body: <code>email, username, displayName, password</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/register/verify</code></td>
+  <td>None</td>
+  <td>Verify OTP and create permanent account; body: <code>email, otp</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/login</code></td>
+  <td>None</td>
+  <td>Login with verified <code>email</code> (or username) and <code>password</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/recovery/request</code></td>
+  <td>None</td>
+  <td>Send recovery OTP if email belongs to a verified account; response intentionally generic</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/recovery/complete</code></td>
+  <td>None</td>
+  <td>body: <code>email, otp, newPassword</code>; rotates the native token and revokes active native devices</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/native-session</code></td>
+  <td>JWT</td>
+  <td>Create/reuse the Android native device session; body: <code>deviceId, deviceName</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/upgrade/request</code></td>
+  <td>Native device</td>
+  <td>Attach a verified email/password to the currently signed-in guest account; body: <code>email, password</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/email/upgrade/verify</code></td>
+  <td>Native device</td>
+  <td>Verify OTP; preserves the existing user ID and server-side conversation IDs</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td><code>/api/auth/account</code></td>
+  <td>JWT</td>
+  <td>Return own account summary, including verified email status</td>
+</tr>
+<tr>
+  <td>GET/PATCH</td>
+  <td><code>/api/me</code></td>
+  <td>JWT</td>
+  <td>Get/update own profile</td>
+</tr>
+</tbody>
+</table>
+<p>OTP policy: 6 numeric digits, 10-minute validity, one-time use, maximum five verification attempts, and at least 60 seconds between OTP requests of the same purpose. OTP hashes are stored rather than plaintext. SMTP must be configured; no OTP is exposed in HTTP responses. Password recovery increments the account auth version, invalidating previously issued JWTs and revoking active native-device sessions.</p>
+<p>Existing guest accounts remain valid. To make a guest account recoverable, call the upgrade request/verify endpoints using the guest device authorization header. The user ID does not change.</p>
+<h2>Contacts and conversations</h2>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Endpoint</th>
+  <th>Auth</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>GET</td>
+  <td><code>/api/users?q=&lt;exact-id-or-username&gt;</code></td>
+  <td>JWT</td>
+  <td>Exact account lookup only; no directory or prefix search</td>
+</tr>
+<tr>
+  <td>GET/POST</td>
+  <td><code>/api/contacts</code></td>
+  <td>JWT</td>
+  <td>List contacts / add by <code>userId</code> or exact <code>username</code></td>
+</tr>
+<tr>
+  <td>DELETE</td>
+  <td><code>/api/contacts/:userId</code></td>
+  <td>JWT</td>
+  <td>Remove own contact</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td><code>/api/conversations</code></td>
+  <td>JWT</td>
+  <td>List conversations the user belongs to</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/conversations/direct</code></td>
+  <td>JWT</td>
+  <td>Create/open direct conversation; body: <code>userId</code></td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td><code>/api/conversations/:id/messages</code></td>
+  <td>JWT</td>
+  <td>Page messages; query <code>limit</code>, <code>after</code>, <code>before</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/conversations/:id/messages</code></td>
+  <td>JWT</td>
+  <td>Send message: <code>text</code>, <code>type</code>, optional <code>mediaId</code>, <code>payload</code>, <code>replyTo</code></td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/conversations/:id/typing</code></td>
+  <td>JWT</td>
+  <td>Send typing state</td>
+</tr>
+</tbody>
+</table>
+<p>Socket.IO is available at <code>/socket.io</code>. Connect with <code>io({auth:{token}})</code>, then emit <code>join</code> with a conversation ID. The server verifies membership before joining the room. Events include <code>message:new</code>, <code>message:hidden</code>, <code>typing</code>, <code>messages:read</code>, and call signaling events.</p>
+<h2>Group invites</h2>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Endpoint</th>
+  <th>Auth</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POST</td>
+  <td><code>/api/groups/:id/invites</code></td>
+  <td>JWT</td>
+  <td>Admin/owner creates invite; body: <code>expiresHours</code> (1–720), <code>maxUses</code> (0 = unlimited)</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td><code>/api/group-invites/:code</code></td>
+  <td>JWT</td>
+  <td>Preview invite and group metadata</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/group-invites/:code/join</code></td>
+  <td>JWT</td>
+  <td>Join group using invite code</td>
+</tr>
+<tr>
+  <td>DELETE</td>
+  <td><code>/api/groups/:id/invites/:inviteId</code></td>
+  <td>JWT</td>
+  <td>Revoke invite (owner/admin only)</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/native/groups/:id/invites</code></td>
+  <td>Native device</td>
+  <td>Android-native equivalent of invite creation; body matches above</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/native/group-invites/:code/join</code></td>
+  <td>Native device</td>
+  <td>Join a group from an invite link</td>
+</tr>
+</tbody>
+</table>
+<p>Raw invite codes are returned once. The database stores only the SHA-256 hash.</p>
+<h2>Media</h2>
+<p><code>POST /api/media/upload</code> accepts raw bytes with <code>Content-Type: application/octet-stream</code>, plus <code>X-Content-Type</code> and URL-encoded <code>X-File-Name</code> headers. <code>GET /api/media/:id</code> returns media only to its owner or a user with access through a conversation. The allowlist is intentionally conservative.</p>
+<h2>Reports and moderation</h2>
+<p><code>POST /api/reports</code> requires <code>targetUserId</code>, <code>category</code>, and <code>reason</code>; optional <code>messageId</code> must refer to a message the reporter can access. When supplied, only that message's relevant text is attached as evidence. No developer or moderator receives covert access to private conversation histories.</p>
+<p>Categories: <code>scam</code>, <code>fake</code>, <code>impersonation</code>, <code>spam</code>, <code>harassment</code>, <code>suspicious_link</code>, <code>illegal_content</code>, <code>other</code>.</p>
+<p>Admins use <code>GET /api/admin/reports</code>, <code>PATCH /api/admin/reports/:id</code>, and <code>PATCH /api/admin/users/:id/tags</code> to review reports and set controlled status tags (<code>verified</code>, <code>scam</code>, <code>fake</code>, <code>impersonation</code>, <code>spam</code>). Users can appeal with <code>POST /api/moderation/appeals</code>; admins can list/review via <code>/api/admin/appeals</code>. Tags must only be assigned after moderator review; reports alone do not auto-label an account.</p>
+<p>The API stores <code>priority</code> and <code>dueAt</code> as triage targets. Scam, impersonation, illegal-content, and suspicious-link reports receive a 30-minute high-priority target; other reports receive a 24-hour target. These are operational targets for a staffed moderation team, not automatic guarantees made by software.</p>
+<h2>E2EE device registry and opaque envelope transport</h2>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Endpoint</th>
+  <th>Auth</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POST</td>
+  <td><code>/api/e2ee/devices</code></td>
+  <td>JWT</td>
+  <td>Publish a bounded public-device bundle for the signed-in user's device.</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td><code>/api/e2ee/bundles/:userId</code></td>
+  <td>JWT</td>
+  <td>Fetch public bundles for an exact user ID.</td>
+</tr>
+<tr>
+  <td>DELETE</td>
+  <td><code>/api/e2ee/devices/:deviceId</code></td>
+  <td>JWT</td>
+  <td>Revoke the current user's public bundle for that device.</td>
+</tr>
+</tbody>
+</table>
+<p>The current <code>opaque-client-ciphertext-v1</code> envelope is a transport/storage boundary only. It validates shape and relays opaque bytes when a client supplies them. The Android and Web clients in this bundle do <strong>not</strong> yet run a production Signal Protocol session, Double Ratchet, attachment-key flow, or verified key lifecycle. Do not advertise E2EE as active.</p>
+<h2>Group calling with SFU</h2>
+<p>| Method | Endpoint | Auth | Purpose |
+|---|---|---|---|
+| POST | <code>/api/conversations/:id/group-calls</code> | JWT | Create or join a group call; body: <code>{type: &quot;audio&quot;|&quot;video&quot;}</code>. |
+| GET | <code>/api/conversations/:id/group-calls/current</code> | JWT | Return active call metadata for an authorized group member. |
+| POST | <code>/api/group-calls/:id/token</code> | JWT | Mint a short-lived LiveKit participant token. |
+| POST | <code>/api/group-calls/:id/leave</code> | JWT | Leave the active call. |
+| POST | <code>/api/group-calls/:id/end</code> | JWT, host/admin | End the room for all participants. |</p>
+<p>Configure <code>LIVEKIT_URL</code>, <code>LIVEKIT_API_KEY</code>, <code>LIVEKIT_API_SECRET</code>, and optionally <code>LIVEKIT_ROOM_TTL_SECONDS</code>. Android joins from the group chat's More menu; Web joins from the group-call control. Audio/video media runs through the configured LiveKit SFU; signaling and token endpoints alone are not a working SFU deployment.</p>
+<h2>Bot API</h2>
+<p>Bot authentication uses the bot token in the Authorization header. See <a href="../sdk/rka-chat-bot/README.html"><code>../sdk/rka-chat-bot/README.md</code></a> and the sample in <code>../sdk/rka-chat-bot/templates/</code>.</p>
+<ul>
+<li><code>GET /api/bot/v1/me</code></li>
+<li><code>GET /api/bot/v1/schema</code> — versioned RKA message types and capability flags</li>
+<li><code>GET /api/bot/v1/updates?offset=&lt;update-id&gt;&amp;limit=1..100</code></li>
+<li><code>POST /api/bot/v1/sendMessage</code> with <code>chat_id, text</code></li>
+<li><code>POST /api/bot/v1/media</code> raw file upload</li>
+<li><code>POST /api/bot/v1/sendMedia</code> with <code>chat_id, media_id, type, caption</code> (legacy media flow)</li>
+<li><code>POST /api/bot/v1/sendStructuredMessage</code> with <code>chat_id, type, payload</code> (shared message validator; consult <code>/api/bot/v1/schema</code>)</li>
+<li><code>GET /api/bot/v1/media/:id</code></li>
+</ul>
+<h2>QR Web device pairing</h2>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Endpoint</th>
+  <th>Auth</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POST</td>
+  <td><code>/api/link/qr</code></td>
+  <td>None, rate-limited</td>
+  <td>Generate QR data URL from a short-lived pairing code.</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/auth/native-exchange</code></td>
+  <td>Approved native device credential</td>
+  <td>Exchange <code>Bearer &lt;uid&gt;:&lt;nativeToken&gt;:&lt;deviceId&gt;</code> for a browser JWT after explicit QR approval.</td>
+</tr>
+</tbody>
+</table>
+<p>The browser first opens <code>/native</code> and sends <code>link_request</code>. The authenticated Android app scans and explicitly approves the code. See <code>QR-WEB-PAIRING.md</code>.</p>
+<h2>Live location</h2>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Endpoint</th>
+  <th>Auth</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>GET</td>
+  <td><code>/api/conversations/:id/live-locations</code></td>
+  <td>JWT</td>
+  <td>List active shares in a conversation.</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/conversations/:id/live-locations</code></td>
+  <td>JWT</td>
+  <td>Start a live share; body includes <code>durationMinutes</code> (5–480) and coordinates in <code>payload</code>.</td>
+</tr>
+<tr>
+  <td>PATCH</td>
+  <td><code>/api/live-locations/:id</code></td>
+  <td>JWT, owner</td>
+  <td>Update coordinates.</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td><code>/api/live-locations/:id/stop</code></td>
+  <td>JWT, owner</td>
+  <td>Stop sharing.</td>
+</tr>
+</tbody>
+</table>
+<h2>Link preview</h2>
+<p><code>GET /api/link-preview?url=&lt;encoded&gt;</code> fetches limited metadata from public HTTPS sites using SSRF protections. Authenticated and rate-limited. See <code>LIVE-LOCATION-AND-LINK-PREVIEW.md</code>.</p>
+<h2>Bot webhook</h2>
+<ul>
+<li><code>POST /api/bot/v1/setWebhook</code> with <code>{url}</code> to enable, or empty URL to disable.</li>
+<li><code>GET /api/bot/v1/webhook</code> returns configuration status.</li>
+<li>Updates are signed with HMAC-SHA256 in <code>X-RKA-Signature</code>; see <code>BOT-WEBHOOKS.md</code>.</li>
+</ul>
+<h2>Web client</h2>
+<p><code>/web/</code> is the browser chat client using email/OTP account auth, the same REST API, and authenticated Socket.IO events. It supports contact lookup, direct chat, text, image/file upload, PDF and link preview, one-time/live geolocation sharing, account profile decoration, reporting, invite-link joining, QR device pairing, one-to-one WebRTC calls with video screen sharing, LiveKit group calls, and bot marketplace/inline-result UI. It is not feature-complete parity with commercial messaging products.</p>
+<h2>Browser WebRTC calls (v2.2)</h2>
+<ul>
+<li><code>GET /api/calls/ice</code> — authenticated per-user ICE configuration; returns STUN/TURN server list with ephemeral TURN credentials when configured.</li>
+<li><code>GET /api/calls/:id</code> — read call state for a participant/initiator.</li>
+<li><code>POST /api/calls</code> — create a one-to-one audio/video call for a direct conversation (<code>conversationId</code>, <code>type: audio|video</code>). Group calls are rejected; ringing invitations expire after 45 seconds and call starts are rate-limited.</li>
+<li><code>POST /api/calls/:id/answer</code> — accept or reject an incoming call.</li>
+<li><code>POST /api/calls/:id/signal</code> — authenticated REST signaling fallback. Socket.IO events <code>call:signal</code>, <code>call:invite</code>, <code>call:state</code>, and <code>call:ended</code> are used by the Web Client.</li>
+<li><code>POST /api/calls/:id/end</code> — end a call.</li>
+</ul>
+<h2>Interactive rich-message actions (v2.7.7)</h2>
+<p>All actions require an authenticated user who is a member of the message conversation.</p>
+<ul>
+<li><code>GET /api/messages/:id/interaction</code> — returns the caller's own state plus public aggregate counts for a poll/event, or the caller's own form submission state.</li>
+<li><code>POST /api/messages/:id/poll-votes</code> — body: <code>{ &quot;optionIndexes&quot;: [0] }</code>; use multiple indexes only when the poll has <code>allowMultiple: true</code>. A new vote replaces the caller's previous vote.</li>
+<li><code>POST /api/messages/:id/event-rsvp</code> — body: <code>{ &quot;status&quot;: &quot;going&quot; | &quot;maybe&quot; | &quot;declined&quot; }</code>; one current RSVP per user.</li>
+<li><code>POST /api/messages/:id/form-responses</code> — body: <code>{ &quot;answers&quot;: { &quot;field_id&quot;: &quot;value&quot; } }</code>; one submission per user. Required fields, email, numeric/date formats and select options are validated.</li>
+</ul>
+<p>Successful actions are persisted before a <code>message:interaction</code> Socket.IO event is broadcast to the conversation. Respondent identities and individual form answers are not included in that broadcast.</p>
+<h3>Rich cards, quizzes, shared tasks and catalog orders</h3>
+<p><code>GET /api/messages/:id/interaction</code> returns the authenticated member’s own state plus data visible to the conversation. <code>POST /api/messages/:id/actions</code> accepts one of these JSON body forms:</p>
+<pre><code class="language-json">{ &quot;action&quot;: &quot;button&quot;, &quot;cardId&quot;: &quot;card_1&quot;, &quot;actionId&quot;: &quot;confirm&quot; }
+{ &quot;action&quot;: &quot;select_card&quot;, &quot;cardId&quot;: &quot;card_1&quot; }
+{ &quot;action&quot;: &quot;quiz_submit&quot;, &quot;answers&quot;: [1, 0] }
+{ &quot;action&quot;: &quot;task_add&quot;, &quot;text&quot;: &quot;Review desain&quot; }
+{ &quot;action&quot;: &quot;task_toggle&quot;, &quot;index&quot;: 0 }
+{ &quot;action&quot;: &quot;task_assign&quot;, &quot;index&quot;: 0, &quot;userId&quot;: &quot;member-id&quot; }
+{ &quot;action&quot;: &quot;task_close&quot; }
+{ &quot;action&quot;: &quot;cart_add&quot;, &quot;productId&quot;: &quot;sku-1&quot;, &quot;quantity&quot;: 2 }
+{ &quot;action&quot;: &quot;cart_remove&quot;, &quot;productId&quot;: &quot;sku-1&quot; }
+{ &quot;action&quot;: &quot;order_create&quot; }
+{ &quot;action&quot;: &quot;order_status&quot;, &quot;orderId&quot;: &quot;ord_...&quot;, &quot;status&quot;: &quot;diterima&quot; }
+</code></pre>
+<p>Allowed order transitions are seller <code>baru → diterima/ditolak → dikirim → selesai</code> and buyer <code>baru → batal</code>. The server calculates totals from catalog prices; a submitted client price is ignored. Successful mutations persist before <code>message:interaction</code> is broadcast to the conversation.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

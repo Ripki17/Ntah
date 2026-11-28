@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>UNIFIED MASTER PROTOCOL v2.7.4 · R,K,A CHAT Docs</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">R,K,A CHAT DOCUMENTATION</div><h1>UNIFIED MASTER PROTOCOL v2.7.4</h1><p>Dokumentasi proyek R,K,A CHAT. Gunakan schema/API runtime yang sesuai dengan versi backend yang terpasang.</p></header><main class="wrap"><article class="panel markdown"><h1>RKA unified master protocol — v2.7.4</h1>
+<h2>Canonical source</h2>
+<p><code>backend/protocol/RKA-CHAT-MASTER.proto</code> is the combined master source. A byte-identical public copy is served at:</p>
+<ul>
+<li><code>/protocol/RKA-CHAT-MASTER.proto</code></li>
+</ul>
+<p>It contains two layers in one <code>proto3</code> file:</p>
+<ol>
+<li>The supplied WPPConnect <code>WAProto.proto</code> snapshot, retained in its original <code>waproto</code> package and source order.</li>
+<li>R,K,A CHAT-owned extension definitions appended under <code>RKA_</code>-prefixed message and enum type names.</li>
+</ol>
+<p>The uploaded upstream snapshot comment identifies WhatsApp Web version <code>2.3000.1056008220</code>. The supplied file is 7,700 lines / 250,915 bytes (SHA-256: <code>42b353007d3cebe003f74f0f48a1e04d92ad32138b45e645e13b575d0e975aea</code>). This is a snapshot, not a promise of compatibility with every WhatsApp version.</p>
+<p>An untouched copy of the supplied source is retained at <code>backend/protocol/third_party/wppconnect/WAProto.proto</code> for future diffs. The combined master is 8,015 lines / 272,122 bytes (SHA-256: <code>aaaec3ba457e652f8fe3b6b30e94fc56899d53e676ac4b7d4c81194e7cefe2c4</code>). It contains 936 upstream message/enum declarations and 124 RKA extension message/enum declarations.</p>
+<h2>Namespace and compatibility decisions</h2>
+<p>The master keeps <code>package waproto;</code> so the upstream fully-qualified symbols remain in their original namespace. RKA-owned declarations are renamed with the <code>RKA_</code> prefix to avoid name collisions (for example, <code>RKA_Message</code>, <code>RKA_MessageKey</code>, and <code>RKA_MessageType</code>). The original RKA schema is preserved separately at <code>backend/protocol/rka-message.proto</code> for existing RKA code and API compatibility during migration.</p>
+<p>Do not silently change upstream field numbers, field types, <code>oneof</code> membership, or enum numeric values. When updating the upstream snapshot, compare the new upstream file first and review compatibility before replacing this master. Keep the upstream license and attribution files with every redistribution.</p>
+<h2>Important limitations</h2>
+<ul>
+<li>The WAProto schema describes message structures; it does not implement WhatsApp Web's login, pairing, transport, device identity, cryptographic handshake, session management, or media upload services.</li>
+<li>Including the upstream definitions does not make RKA wire-compatible with WhatsApp. RKA's own message envelope and services remain separate.</li>
+<li>The RKA extension definitions are schema declarations. Existing backend send API support, database persistence, authorization, Android rendering, Web rendering, and bot SDK support must be implemented and tested separately.</li>
+<li>No claim is made that every upstream message structure can be sent through RKA or that the schema can be used to access a WhatsApp account.</li>
+</ul>
+<h2>Validation status</h2>
+<p>The merge preserves the uploaded upstream file byte-for-byte as the prefix of the master (before the RKA extension separator). Structural validation passed: balanced braces, one <code>proto3</code> syntax declaration, one <code>waproto</code> package declaration, no imports, and no duplicate top-level declarations. The public copy is byte-identical to the backend master. A <code>protoc</code> compiler was not available in the build environment, so formal compiler validation remains pending.</p>
+<h2>v2.7.5 runtime integration addendum</h2>
+<p>A later application release (v2.7.5) activates a bounded subset of user-facing message types through one shared validator used by REST and native WebSocket delivery, plus a structured Bot API endpoint and SDK helper. Structured payloads are persisted inside the existing JSON/JSONB state snapshot; Android reuses its existing message body column and Web uses escaped structured previews. The exact active set and status are generated at <code>/api/bot/v1/schema</code> and <code>/developers/message-schema.json</code>. This is partial runtime activation, not automatic support for every WAProto or RKA master-schema declaration. Stateful workflows and protocol/control-plane types remain separately gated.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

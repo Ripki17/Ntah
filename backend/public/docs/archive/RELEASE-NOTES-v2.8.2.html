@@ -1,0 +1,55 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.8.2 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.8.2</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.8.2 — Conversation UX and Rich Experience</h1>
+<h2>Scope</h2>
+<p>This release focuses on making existing messaging capabilities easier to discover and more consistent between Android and Web. It is an incremental UX/parity release, not a claim that every screen or every Proto type has a bespoke renderer or production-grade implementation.</p>
+<h2>Implemented in this release</h2>
+<h3>Android</h3>
+<ul>
+<li>Added chat-list filter chips: All, Unread, Favorites, Groups.</li>
+<li>Added per-conversation actions for pin/unpin, mute/unmute, archive/unarchive, and favorite/unfavorite.</li>
+<li>Added remote preference synchronization so pin, mute, archive, favorite, and disappearing-message timer state are pulled from the same account-scoped API used by Web.</li>
+<li>Added adaptive bottom navigation behavior: the navigation surface moves away while scrolling down and returns while scrolling up.</li>
+<li>Added shared conversation theme selection, with the selected theme stored on the conversation and broadcast to members.</li>
+<li>Unified disappearing-message timer choices with the server-supported values: off, 1 hour, 1 day, 7 days, and 30 days.</li>
+<li>Preserved the existing device-authenticated chat-lock implementation; this is local device protection, not end-to-end encrypted chat storage.</li>
+<li>Added/expanded structured Android render paths for status replies/mentions, channel/group/community cards, profile cards, bot cards, shipment/invoice/payment information, poll results, and button/list replies. Existing specialized renderers for polls, events, forms, tasks, cards, quiz, surveys, reminders, catalog/order, albums, bundles, code, tables, maps, LaTeX, link previews, and rich text remain in place.</li>
+</ul>
+<h3>Web</h3>
+<ul>
+<li>Added chat filters: All, Unread, Favorites, Groups, and Archived.</li>
+<li>Added visible per-chat action control and context actions for favorite, pin, mute, archive, and related preferences.</li>
+<li>Added unread badge and pinned/favorite state presentation in the chat list.</li>
+<li>Added shared chat-theme selection backed by the conversation settings API.</li>
+<li>Added a fullscreen Story viewer with image/video presentation, progress indicator, timed advance, and close handling.</li>
+<li>Added responsive styling for chat list, header, composer, bubbles, Rich cards, filters, and Story viewing, including reduced-motion handling.</li>
+</ul>
+<h3>Backend</h3>
+<ul>
+<li>Added account-scoped conversation preference storage and validation for archived, favorite, pinned, muted, and approved theme values.</li>
+<li>Added <code>GET/PUT /api/conversations/:id/preferences</code>.</li>
+<li>Added <code>PATCH /api/conversations/:id/settings</code> for shared conversation theme and disappearing-message duration.</li>
+<li>Emits <code>conversation:updated</code> to members when shared settings change.</li>
+<li>Exposes per-user preferences and unread counts in public conversation payloads.</li>
+</ul>
+<h2>Existing capabilities reused rather than newly introduced</h2>
+<p>The source already contained Android media viewer, status editor/viewing components, sticker picker, voice-note recording/playback, group call entry points, message selection/context actions, and multiple Rich message renderers. v2.8.2 integrates/reuses these where applicable; it does not claim to have invented all of them in this release.</p>
+<h2>Known limitations</h2>
+<ul>
+<li>Android build has not been confirmed: Gradle 8.13 distribution download fails in this environment with <code>UnknownHostException: services.gradle.org</code>. No APK is included.</li>
+<li>Android chat list uses a local SQLite cache and periodically reconciles preferences from the server; a live two-account staging test is still required.</li>
+<li>Android chat filters currently expose All, Unread, Favorites, and Groups; Archived is opened through the chat-list menu. Web exposes Archived as a direct filter.</li>
+<li>Android chat-lock remains device-local. There is no server-side hidden-chat lock or E2EE implementation implied by this feature.</li>
+<li>Android uses specialized renderers for supported structured message families and a structured fallback for other public types. This is not a bespoke interactive UI for every public Proto type.</li>
+<li>Story viewer received a Web fullscreen experience. Story media editing, Dual Camera, audio stickers, and full Story editor parity remain future work.</li>
+<li>Video Note capture and a complete multi-item media album send workflow are not certified by this release.</li>
+<li>Android/Web parity remains partial until a two-account staging run verifies all interactions, reconnect behavior, notifications, and media playback.</li>
+<li>E2EE production, secure cloud backup, payment settlement, real TURN/SFU call tests, and production FCM delivery remain separate workstreams.</li>
+</ul>
+<h2>Validation</h2>
+<ul>
+<li><code>backend</code>: <code>npm run check</code> — passed.</li>
+<li><code>backend</code>: <code>npm run test:unit</code> — 97/97 passed.</li>
+<li>Android layout XML parse: <code>fragment_list.xml</code>, <code>item_chat.xml</code>, <code>activity_main.xml</code>, <code>activity_chat.xml</code> — passed.</li>
+<li>Android Gradle compile: not completed because the Gradle distribution host could not be resolved from this environment.</li>
+<li>Live Android/Web staging: not run.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

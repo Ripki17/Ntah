@@ -1,0 +1,72 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTERODACTYL RKA SETUP · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · hawiya-native</div><h1>PTERODACTYL RKA SETUP</h1></header><main class="wrap"><article class="panel markdown"><h1>HAWIYA Native — Deployment Pterodactyl</h1>
+<p>HAWIYA pada paket ini adalah <strong>bot native R,K,A CHAT</strong>. Runtime memakai R,K,A CHAT Bot API. Tidak ada proses pairing perangkat telepon, tidak ada sesi WhatsApp, dan tidak ada transport Baileys.</p>
+<h2>Cara kerja pairing</h2>
+<ol>
+<li>Login ke aplikasi R,K,A CHAT menggunakan akun pemilik bot.</li>
+<li>Buka <strong>Bot Saya</strong>, pilih bot yang ingin dijalankan (atau buat bot terlebih dahulu).</li>
+<li>Pilih <strong>Pair ke Pterodactyl</strong>. Backend membuat kode acak 10 karakter heksadesimal, berlaku 10 menit dan hanya sekali pakai.</li>
+<li>Jalankan HAWIYA di console Pterodactyl. Jika token belum tersimpan, bot akan memeriksa API lalu menampilkan prompt <code>Masukkan kode pairing</code>.</li>
+<li>Tempel kode dari aplikasi R,K,A CHAT ke console dan tekan Enter. Tidak perlu mengisi variable <code>RKA_PAIRING_CODE</code>.</li>
+<li>Bot menukar kode melalui <code>POST /api/bot/v1/pair</code>, lalu menyimpan token terenkripsi ke <code>data/rka-bot-token.enc</code>.</li>
+<li>Setelah pairing berhasil, restart berikutnya tidak meminta kode lagi selama token vault dan secret tetap tersedia.</li>
+</ol>
+<p>Bot adalah identitas terpisah yang dimiliki akun pemilik melalui Bot Saya. Akun pribadi pemilik tidak diubah menjadi bot.</p>
+<h2>Persyaratan Pterodactyl</h2>
+<ul>
+<li>Egg Node.js 20 atau lebih baru.</li>
+<li>Storage persisten untuk folder <code>data/</code>.</li>
+<li>Outbound HTTPS menuju <code>rkachat.rkadesignpanel.my.id</code>.</li>
+<li>RAM/disk sesuai kebutuhan plugin media yang diaktifkan.</li>
+</ul>
+<p>Upload isi ZIP standalone HAWIYA v1.2.0 ini ke direktori kerja server. Startup command: <code>npm start</code>.</p>
+<p>Install dependency: <code>npm install --omit=dev</code>.</p>
+<h2>Variables</h2>
+<p>Atur di <strong>Pterodactyl → Startup → Variables</strong>:</p>
+<pre><code class="language-env">NODE_ENV=production
+RKA_CHAT_API=https://rkachat.rkadesignpanel.my.id
+RKA_TOKEN_VAULT_SECRET=SECRET_RANDOM_MINIMAL_32_KARAKTER
+RKA_TOKEN_FILE=./data/rka-bot-token.enc
+RKA_POLL_INTERVAL_MS=1000
+BOT_NAME=HAWIYA RKA
+BOT_OWNER_NAME=Nama Owner
+</code></pre>
+<p>Secret dapat dibuat dengan <code>openssl rand -hex 32</code>. Simpan secret itu sebagai variable private dan jangan kirim ke chat. Jangan isi <code>RKA_PAIRING_CODE</code>; kode dimasukkan langsung di console saat diminta.</p>
+<p><strong>Penting:</strong> jika variable <code>RKA_CHAT_API</code> lama masih berisi domain <code>appchat.rkadesign.my.id</code>, ubah menjadi <code>https://rkachat.rkadesignpanel.my.id</code>. Variable Pterodactyl yang sudah terisi akan mengalahkan default dalam source.</p>
+<h2>Langkah pemasangan pertama kali</h2>
+<ol>
+<li>Stop server, backup folder <code>data/</code> dan <code>.env</code> bila ada.</li>
+<li>Upload/extract ZIP v1.1.2 ke <code>/home/container</code>, pastikan <code>rka-native-index.js</code> dan <code>package.json</code> ada di root.</li>
+<li>Atur variables sesuai bagian di atas dan pastikan volume <code>data/</code> persisten.</li>
+<li>Jalankan <code>npm install --omit=dev</code> bila dependency belum terpasang atau <code>package.json</code> berubah.</li>
+<li>Jalankan <code>npm run check:api</code>. Harus tampil <code>OK — backend R,K,A CHAT dapat dijangkau</code>.</li>
+<li>Start server dengan <code>npm start</code>.</li>
+<li>Console menampilkan instruksi dan prompt kode. Buka R,K,A CHAT → Bot Saya → pilih bot → Pair ke Pterodactyl.</li>
+<li>Tempel kode 10 karakter yang baru dibuat ke console, lalu Enter.</li>
+<li>Tunggu pesan <code>Pairing berhasil</code> dan <code>Menunggu pesan R,K,A CHAT</code>.</li>
+<li>Kirim <code>/start</code> atau <code>.menu</code> ke profil bot di R,K,A CHAT.</li>
+</ol>
+<h2>Pemeriksaan koneksi</h2>
+<p>Sebelum meminta kode, bot mengakses <code>GET https://rkachat.rkadesignpanel.my.id/api/health</code>. Respons harus HTTP 200 dan JSON <code>ok: true</code>, <code>brand: \&quot;R,K,A CHAT\&quot;</code>. Setelah itu baru kode ditukar di <code>/api/bot/v1/pair</code>. POST pairing tidak diulang otomatis karena kode hanya bisa digunakan sekali.</p>
+<p>Tes langsung dari container:</p>
+<pre><code class="language-bash">npm run check:api
+curl -i --max-time 15 https://rkachat.rkadesignpanel.my.id/api/health
+</code></pre>
+<p>Jika <code>ENOTFOUND</code> / <code>EAI_AGAIN</code>, periksa DNS container. <code>ECONNREFUSED</code> berarti host menolak koneksi. <code>ETIMEDOUT</code> berarti periksa outbound HTTPS/firewall/tunnel/proxy. <code>HTTP 404</code> menunjukkan URL bukan base URL backend yang memiliki route health.</p>
+<h2>Penyimpanan token</h2>
+<ul>
+<li><code>data/rka-bot-token.enc</code> berisi token terenkripsi; jangan dibagikan.</li>
+<li>Jangan hapus folder <code>data/</code> ketika restart atau update.</li>
+<li>Jangan ganti <code>RKA_TOKEN_VAULT_SECRET</code> tanpa memigrasikan token vault. Jika token vault hilang/tidak dapat dibuka, buat pairing code baru dari Bot Saya.</li>
+<li>Kode pairing tidak dicetak ke log dan tidak disimpan ke environment.</li>
+</ul>
+<h2>Fitur HAWIYA v1.2.0</h2>
+<p>Runtime memiliki polling update, offset persisten, private DM, text/media reply, quoted message metadata, Rich Message/Rich Card, carousel, structured send untuk 77 tipe publik yang diizinkan backend, pairing sekali pakai, token rotation, token vault AES-256-GCM, <code>.menu</code> bergambar, dan 7 kelompok perintah native AI/media.</p>
+<p>Status schema-only/internal tidak berarti bisa dikirim oleh bot. Belum tersedia lewat Bot API native: bot di grup/community, moderasi grup, channel/newsletter, story/status bot, presence/typing bot, reaksi sebagai bot, dan pengelolaan anggota.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><code>Format salah</code>: masukkan tepat 10 karakter A-F dan 0-9; boleh menggunakan tanda hubung.</li>
+<li><code>Kode pairing tidak valid</code>: buat kode baru dari Bot Saya; kode sebelumnya mungkin kedaluwarsa atau sudah digunakan.</li>
+<li><code>Token vault tidak dapat dibuka</code>: pastikan <code>RKA_TOKEN_VAULT_SECRET</code> sama seperti saat token disimpan.</li>
+<li>Bot online tetapi diam: pastikan user mengirim pesan pribadi ke profil bot, bukan ke akun pemilik.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

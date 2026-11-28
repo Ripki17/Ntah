@@ -1,0 +1,16 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v3.0.8 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v3.0.8</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v3.0.8 — Liquid Glass UI &amp; Call Reliability</h1>
+<h2>Highlights</h2>
+<ul>
+<li>Unified iOS-inspired Liquid Glass visual language across the Android chat list, reusable Android surfaces, auth/recovery, community/discovery/media pages, call screens, and Web client.</li>
+<li>Reworked native group-call screen with glass surfaces, accessible status and retry controls, participant layout, and audio-only camera control suppression.</li>
+<li>Replaced raw Android LiveKit/TLS exception text with user-safe issue categories and actionable administrator guidance.</li>
+<li>Web group-call failure messages now sanitize certificate, DNS/network and missing-SFU errors rather than exposing raw stack/provider details.</li>
+<li>Backend validates <code>LIVEKIT_URL</code>: requires <code>wss://</code>, rejects malformed URLs, credentials/query/fragment and common placeholder hosts.</li>
+<li>Explicit operator documentation explains hostname/SAN certificate requirements. TLS verification remains enabled.</li>
+<li>Android app versionCode 308 / versionName 3.0.8.</li>
+</ul>
+<h2>Important</h2>
+<p>The source change cannot repair a currently deployed LiveKit TLS certificate or backend <code>.env</code> automatically. Configure <code>LIVEKIT_URL</code> to a real WSS hostname and install a certificate whose SAN covers that exact hostname (or an applicable wildcard). Never use a trust-all certificate workaround.</p>
+<h2>Validation</h2>
+<p>See <code>STATUS-v3.0.8.md</code>, <code>BUILD-VALIDATION-v3.0.8.md</code>, and <code>TEST-RESULTS-v3.0.8.md</code>. Android APK build and device-level LiveKit calls require external CI/server validation.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

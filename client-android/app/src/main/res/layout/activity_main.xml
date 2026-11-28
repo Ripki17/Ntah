@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_app_canvas">
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:id="@+id/navWrap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/nav"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_nav"
+            android:elevation="20dp"
+            app:itemActiveIndicatorStyle="@style/ChatKu.NavIndicator"
+            app:itemIconSize="23dp"
+            app:itemIconTint="@color/nav_icon"
+            app:itemPaddingBottom="7dp"
+            app:itemPaddingTop="7dp"
+            app:itemTextAppearanceActive="@style/ChatKu.NavLabel"
+            app:itemTextAppearanceInactive="@style/ChatKu.NavLabel"
+            app:itemTextColor="@color/nav_text"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/nav" />
+    </FrameLayout>
+</LinearLayout>

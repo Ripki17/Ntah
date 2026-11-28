@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANDROID COMPILER FIX v2.6.1 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>ANDROID COMPILER FIX v2.6.1</h1></header><main class="wrap"><article class="panel markdown"><h1>Android Kotlin compiler fixes — v2.6.1</h1>
+<p>This patch addresses each Kotlin compiler diagnostic in the CI log supplied for v2.6.0.</p>
+<h2>Fixes applied</h2>
+<ol>
+<li><code>AccountAuth.kt</code>: changed <code>ScrollView.fillViewport</code> to the Android Kotlin property <code>isFillViewport</code>.</li>
+<li><code>GroupCallActivity.kt</code>: imported <code>kotlinx.coroutines.flow.collect</code> so the LiveKit room event Flow collector resolves.</li>
+<li><code>Status.kt</code>: declared the nullable <code>musicChip</code> TextView property used by status music rendering.</li>
+<li><code>WorkspaceActivity.kt</code>: replaced the nonexistent <code>R.color.white</code> reference with <code>android.R.color.white</code>.</li>
+<li><code>WorkspaceActivity.kt</code>: declared explicit <code>Unit</code> return types for <code>refreshWorkspaces</code>, <code>joinPublicWorkspace</code>, <code>openWorkspace</code>, and <code>openChannel</code>, and changed the expression-bodied launch methods to block bodies to break Kotlin's recursive return-type inference cycle.</li>
+</ol>
+<h2>Build verification</h2>
+<p>The fixes map directly to all diagnostics in the supplied CI output. A local Gradle compile could not be completed in this environment because the Gradle 8.13 distribution download fails with <code>UnknownHostException: services.gradle.org</code>. Therefore this package does <strong>not</strong> claim that <code>compileReleaseKotlin</code> or <code>assembleRelease</code> has passed. Re-run the existing GitHub Actions workflow against this source bundle to confirm the compiler result.</p>
+<h2>Build command</h2>
+<pre><code class="language-bash">cd client-android
+./gradlew :app:compileReleaseKotlin --no-daemon
+./gradlew assembleRelease --no-daemon
+</code></pre>
+<p>The Android application IDs and signing configuration locations are unchanged. Use the original release keystore to build an installable update.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

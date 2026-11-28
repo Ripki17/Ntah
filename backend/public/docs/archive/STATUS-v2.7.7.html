@@ -1,0 +1,58 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATUS v2.7.7 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STATUS v2.7.7</h1></header><main class="wrap"><article class="panel markdown"><h1>Status v2.7.7</h1>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Rich card / carousel action IDs</td>
+  <td>Backend-resolved callbacks, HTTPS links, copy text, reply, selection state and action counts</td>
+</tr>
+<tr>
+  <td>Quiz</td>
+  <td>Server-scored submissions; participant count shared; individual scores/answers private per participant</td>
+</tr>
+<tr>
+  <td>Task / checklist</td>
+  <td>Shared add, toggle, assignment, delete and close rules with per-member state broadcast</td>
+</tr>
+<tr>
+  <td>Catalog / cart / order</td>
+  <td>Per-member carts, canonical server-side price, order history and role-checked status transitions</td>
+</tr>
+<tr>
+  <td>Album / file bundle</td>
+  <td>Embedded media ownership validation and recipient media-read access checks</td>
+</tr>
+<tr>
+  <td>Advanced media</td>
+  <td>Web video/GIF/audio/file render paths; Android native media playback/download paths and structured media bundle renderer</td>
+</tr>
+<tr>
+  <td>Native per-member rich state</td>
+  <td>Sanitized per-member snapshots; quiz answers and other users’ carts are not broadcast</td>
+</tr>
+<tr>
+  <td>Backend syntax check</td>
+  <td>Passed</td>
+</tr>
+<tr>
+  <td>Backend unit tests</td>
+  <td>51/51 passed</td>
+</tr>
+<tr>
+  <td>Two-account Android–Web staging harness</td>
+  <td>Extended; not executed because no running staging server is attached to this workspace</td>
+</tr>
+<tr>
+  <td>Android Gradle build</td>
+  <td>Not verified: Gradle 8.13 download blocked by DNS/network (<code>services.gradle.org</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Release gate</h2>
+<p>The source now includes shared interaction handling for the user-facing rich message families listed above. It does <strong>not</strong> activate every declaration in the protobuf catalog. Payment settlement, E2EE key flows, live-location sessions, WebRTC media transport, device/history synchronization, and dedicated workflows for remaining schema-only types still need independent implementation and security review.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

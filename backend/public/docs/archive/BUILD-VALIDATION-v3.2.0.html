@@ -1,0 +1,32 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v3.2.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v3.2.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Build validation — v3.2.0</h1>
+<h2>Verified in the source workspace</h2>
+<ul>
+<li>HAWIYA Node test suite: 22/22 pass.</li>
+<li>HAWIYA JavaScript syntax check (<code>npm run check</code>): pass.</li>
+<li>Backend focused tests (AI assistant + admin route guards): 4/4 pass.</li>
+<li>Admin route registration/role-guard test: pass.</li>
+<li>Backend native protocol, assistant helper, admin route module, and new tests: <code>node --check</code> pass.</li>
+<li>Public message type parity: 77 backend sendable types exactly match 77 HAWIYA transport types; no missing or extra type.</li>
+<li>Inbound adapter smoke coverage: preserves exact type and payload for all 77 sendable types.</li>
+<li>Developer schema JSON regenerated directly from <code>publicMessageSchema()</code>; schema contains 135 types total (77 sendable, 40 schema-only, 17 internal, 1 server-only).</li>
+<li>Public Markdown docs and project archive Markdown files converted to HTML.</li>
+<li>Menu image converted to an actual JPEG (1200×697); <code>.menu</code> advertises 18 explicitly mapped native commands rather than legacy-only commands.</li>
+<li>OCR URL policy tests reject localhost/private/reserved targets and allow only HTTPS hosts resolving entirely to public IPs.</li>
+<li>Indonesian safety prompt/output checks added to both HAWIYA providers and the built-in assistant.</li>
+<li>Android Admin API audit: all 27 paths called by <code>MainActivity.kt</code> have matching backend route definitions.</li>
+</ul>
+<h2>Not verified / external dependencies</h2>
+<ul>
+<li>Full backend test suite was not executed because backend <code>node_modules</code> is not installed in the build workspace.</li>
+<li>Live AI provider availability, response shape, quotas, and third-party privacy terms were not verified from the deployed provider services.</li>
+<li>Admin/client APK Gradle builds were not completed in this run; no APK is included or claimed.</li>
+<li>No VPS deployment or service restart was performed.</li>
+</ul>
+<h2>Deployment notes</h2>
+<ol>
+<li>Keep active <code>.env</code>, <code>backend/data</code>, and media directory backed up.</li>
+<li>Deploy backend source first, install dependencies, and run <code>npm run check</code> plus <code>npm run test:unit</code>.</li>
+<li>Deploy HAWIYA source to its own Pterodactyl server and preserve <code>data/runtime-state.json</code>, encrypted token vault, and <code>RKA_TOKEN_VAULT_SECRET</code>.</li>
+<li>Build Android client/admin separately using the existing signing configuration and verify the admin role before using admin routes.</li>
+</ol>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

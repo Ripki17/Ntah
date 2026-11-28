@@ -1,0 +1,44 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.3.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.3.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.3.0 — Liquid Glass, Stories &amp; Streaks</h1>
+<h2>UI</h2>
+<ul>
+<li>Android Client, Admin Android, and Web Client receive an iOS-inspired Liquid Glass visual treatment using translucent surfaces, soft highlights, rounded cards, and graceful non-blur fallbacks.</li>
+<li>Web glass styling uses <code>backdrop-filter</code> where supported; browsers without support retain opaque-enough fallback surfaces.</li>
+</ul>
+<h2>Wallpaper</h2>
+<ul>
+<li>Wallpaper import now applies EXIF orientation, is stored inside the active account folder, and avoids forced aspect-ratio distortion.</li>
+<li>Added three layout modes: center-crop, fit-whole-image, and stretch. The selected mode is stored in the active account preferences.</li>
+</ul>
+<h2>Notifications</h2>
+<ul>
+<li>Added Android system ringtone pickers for incoming message notifications and voice/video calls.</li>
+<li>Each selected message or call ringtone gets its own Android notification channel because Android notification-channel sound settings are immutable after channel creation. Existing conversations and call notification sounds remain separate.</li>
+</ul>
+<h2>Stories with music cards</h2>
+<ul>
+<li>Text stories can optionally attach a song title, artist, and HTTPS link.</li>
+<li>Supported link hosts: Apple Music, Spotify, YouTube Music, YouTube, and youtu.be.</li>
+<li>Stories show a music card that opens the selected music provider. R,K,A CHAT does not host, stream, or redistribute copyrighted music audio.</li>
+<li>Story metadata is stored locally and carried over the native sync payload and backend persistence.</li>
+</ul>
+<h2>Chat streaks</h2>
+<ul>
+<li>Direct conversations track mutual daily message activity. Both participants must send at least one message in a local day for that day to count as a completed streak day.</li>
+<li>Streak events are sent only to the two conversation members, are restored during authenticated sync, and shown in the chat header.</li>
+<li>Default streak timezone is <code>Asia/Jakarta</code> in the backend helper. Group chats and bot conversations are excluded.</li>
+</ul>
+<h2>Upgrade / migration</h2>
+<ul>
+<li>Android app versionCode is 230 and versionName is 2.3.0 for both apps.</li>
+<li>SQLite database is upgraded from version 8 to 9; the four story music columns are added non-destructively.</li>
+<li>Backend database adds <code>nativeStreaks</code> while preserving existing JSON database data.</li>
+<li>Keep the original app signing key when building an update for existing installations.</li>
+</ul>
+<h2>Verification</h2>
+<ul>
+<li>Run <code>npm install</code>, <code>npm run check</code>, <code>npm run test:unit</code>, and <code>npm run test:integration</code> in <code>backend/</code>.</li>
+<li>Build both Android projects with their original signing configuration.</li>
+<li>Test ringtone selection on Android 8+; Android stores sound behavior per notification channel, so users may also need to review Android notification settings if they previously customized the R,K,A CHAT channel.</li>
+<li>Run device tests for wallpaper EXIF rotation, all three scaling modes, text stories with/without music links, cross-device status sync, and the two-user streak state.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

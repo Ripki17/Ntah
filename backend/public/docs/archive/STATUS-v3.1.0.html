@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATUS v3.1.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STATUS v3.1.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Status Implementasi v3.1.0</h1>
+<h2>Selesai di source</h2>
+<ul>
+<li>Landing page publik premium.</li>
+<li>Klien Web dengan desain graphite/navy, permukaan glass halus, aksen biru dan toolbar SVG path.</li>
+<li>Panel admin premium dengan SVG path icons.</li>
+<li>Shared <code>brand-system.css</code> untuk halaman panduan, privasi, syarat, hapus akun, dan developer docs.</li>
+<li>Penggantian karakter dekoratif yang sebelumnya dipakai sebagai ikon UI dinamis menjadi ikon SVG path.</li>
+<li>Logout diletakkan pada header sidebar, bukan sebagai satu tombol terpisah pada grid navigasi.</li>
+<li>Elemen ID untuk <code>index.html</code>, <code>web/index.html</code>, dan <code>admin.html</code> tetap terjaga.</li>
+</ul>
+<h2>Verifikasi</h2>
+<ul>
+<li><code>npm run check</code>: PASS.</li>
+<li><code>npm run test:unit</code>: 143/143 PASS.</li>
+<li>ID HTML utama dibandingkan dengan source v3.0.8: tidak ada ID yang hilang atau terduplikasi.</li>
+<li>Semua halaman statis yang disentuh memiliki link ke sistem desain yang benar.</li>
+<li>Package ZIP diuji dengan <code>unzip -t</code> dan checksum SHA-256.</li>
+</ul>
+<h2>Belum dilakukan</h2>
+<ul>
+<li>Deployment ke domain aktif.</li>
+<li>Browser/device visual QA nyata pada beberapa resolusi.</li>
+<li>Uji interaksi live dengan backend produksi.</li>
+<li>Perubahan Android native: tidak termasuk cakupan rilis website ini.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WEB CALLS · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · backend/docs</div><h1>WEB CALLS</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT Web Calls (v2.2)</h1>
+<p>Web Client now supports direct one-to-one audio/video calls and screen sharing during video calls. The backend uses the existing authenticated call registry and Socket.IO signaling events. Media flows peer-to-peer via WebRTC and is not relayed by the application server.</p>
+<h2>Requirements</h2>
+<ul>
+<li>Serve the Web Client over HTTPS (or localhost during development).</li>
+<li>Allow browser camera and microphone permissions. Screen sharing also requires browser support for <code>getDisplayMedia</code>.</li>
+<li>Configure <code>STUN_URLS</code> for ICE discovery. For more reliable connections across restrictive NAT/firewalls, configure a TURN service using <code>TURN_URLS</code> and either <code>TURN_SHARED_SECRET</code> (recommended, time-limited credentials) or <code>TURN_USERNAME</code> + <code>TURN_PASSWORD</code>.</li>
+<li>Keep <code>JWT_SECRET</code> private. The authenticated <code>/api/calls/ice</code> endpoint generates per-user TURN credentials when a shared secret is configured.</li>
+</ul>
+<h2>Supported behavior</h2>
+<ul>
+<li>Voice call and video call from a direct chat header.</li>
+<li>Incoming call prompt with explicit accept/reject.</li>
+<li>Microphone and camera toggles.</li>
+<li>Screen sharing in video calls, returning to the camera track when sharing stops.</li>
+<li>Signaling over authenticated Socket.IO; REST signaling fallback is used if Socket.IO is unavailable.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Group calls are not implemented; the server rejects Web Client call creation outside direct two-member conversations.</li>
+<li>No SFU/media relay is included. A TURN server is required for some network paths.</li>
+<li>Browser support, camera permissions, TURN reachability, and Android interop still require real-device testing.</li>
+<li>Call media is WebRTC-encrypted in transit by the browser stack, but this is not a complete application E2EE design for stored chat messages.</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

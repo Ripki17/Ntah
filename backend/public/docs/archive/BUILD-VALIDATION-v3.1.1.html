@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v3.1.1 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v3.1.1</h1></header><main class="wrap"><article class="panel markdown"><h1>Build Validation v3.1.1</h1>
+<table>
+<thead>
+<tr>
+  <th>Check</th>
+  <th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Android resource XML parse</td>
+  <td>156/156 PASS</td>
+</tr>
+<tr>
+  <td>Removed unresolved inset attrs</td>
+  <td>PASS</td>
+</tr>
+<tr>
+  <td>Backend syntax check</td>
+  <td>PASS</td>
+</tr>
+<tr>
+  <td>Backend unit tests</td>
+  <td>143/143 PASS</td>
+</tr>
+<tr>
+  <td>Android Gradle resource linking</td>
+  <td>Not rerun locally: Gradle 8.13 download blocked by DNS</td>
+</tr>
+<tr>
+  <td>Android release APK</td>
+  <td>Not built / not claimed</td>
+</tr>
+</tbody>
+</table>
+<p>The user-provided CI log specifically fails because AAPT cannot resolve <code>app:insetTop</code> and <code>app:insetBottom</code> in <code>activity_group_call.xml</code>. The v3.1.1 change removes only those invalid references. Re-run CI to verify the remaining build pipeline and APK artifact.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

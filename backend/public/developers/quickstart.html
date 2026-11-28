@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><meta name="description" content="Mulai dari pairing resmi di aplikasi, simpan token, lalu proses update melalui polling atau webhook."><title>Quick start · R,K,A CHAT Developers</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/proto-message-families.html">Proto families</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">GETTING STARTED</div><h1>Sambungkan bot pertamamu.</h1><p>Mulai dari pairing resmi di aplikasi, simpan token, lalu proses update melalui polling atau webhook.</p><div class="actions"><a class="btn" href="/developers/quickstart.html">Mulai membuat bot</a><a class="btn secondary" href="/developers/api.html">Jelajahi API</a></div></header><main class="wrap layout"><aside class="side"><strong>Dokumentasi developer</strong><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">Bot REST API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/proto-message-families.html">Proto families</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/docs/RKA-BOT-API.html">API reference HTML</a><a href="/docs/archive/">Dokumentasi arsip</a><a href="/protocol/rka-message.proto">RKA protobuf</a></aside><div class="content"><section class="panel"><h2>1. Buat bot di aplikasi</h2><ol><li>Masuk ke aplikasi R,K,A CHAT.</li><li>Buka <b>Bot Saya</b> → Buat bot. Username bot harus diakhiri <code>_bot</code>.</li><li>Pilih bot → <b>Pair ke Pterodactyl</b> atau ambil kode pairing.</li><li>Gunakan kode sekali pakai tersebut pada runtime yang akan menghubungkan bot. Jangan kirim kode ke chat umum.</li></ol><p>Kode pairing memiliki masa berlaku 10 menit dan hanya dapat digunakan satu kali. Endpoint penukaran: <code>POST /api/bot/v1/pair</code> dengan JSON <code>{"code":"ABCDEF0123"}</code>. Token hasil pairing hanya dikembalikan satu kali.</p></section>
+<section class="panel"><h2>2. Simpan token sebagai secret</h2><pre>RKA_CHAT_API=https://rkachat.rkadesignpanel.my.id
+BOT_TOKEN=YOUR_BOT_TOKEN</pre><p>Jangan commit <code>.env</code>, token, atau secret webhook ke Git. Batasi permission file secret dan gunakan environment variable/secret manager.</p></section>
+<section class="panel"><h2>3. Node.js dengan SDK</h2><pre><code>const { RkaChatBot } = require('./sdk/rka-chat-bot');
+const bot = new RkaChatBot({
+  token: process.env.BOT_TOKEN,
+  baseURL: process.env.RKA_CHAT_API
+});
+
+bot.start(async ctx => {
+  const text = (ctx.text || '').trim();
+  if (text === '/start' || text === '.menu') {
+    await ctx.reply('Halo! Bot sudah tersambung ke R,K,A CHAT.');
+  } else if (text === '/ping') {
+    await ctx.reply('pong');
+  } else if (text) {
+    await ctx.reply(`Kamu mengirim: ${text}`);
+  }
+});
+
+bot.launch().catch(console.error);
+process.once('SIGINT', () => bot.stop());
+process.once('SIGTERM', () => bot.stop());</code></pre></section>
+<section class="panel"><h2>4. Polling REST tanpa SDK</h2><pre>curl -H "Authorization: Bearer $BOT_TOKEN" \
+  "https://rkachat.rkadesignpanel.my.id/api/bot/v1/updates?offset=0&limit=50"</pre><p>Gunakan <code>next_offset</code> dari response untuk meminta batch berikutnya. Simpan offset secara persisten setelah update berhasil diproses agar bot tidak menggandakan pekerjaan setelah restart.</p></section>
+<section class="panel"><h2>5. Buat webhook</h2><pre>curl -X POST \
+  -H "Authorization: Bearer $BOT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://bot.example.com/rka-webhook"}' \
+  "https://rkachat.rkadesignpanel.my.id/api/bot/v1/setWebhook"</pre><p>Server mengembalikan secret webhook satu kali saat dipasang/rotasi. Simpan secret; verifikasi HMAC-SHA256 dan timestamp pada setiap request. Panduan lengkap: <a href="/docs/BOT-WEBHOOKS.html">Webhook security</a>.</p></section>
+<section class="panel"><h2>6. Aturan operasional</h2><ul><li>Balas hanya user yang sudah memulai obrolan dengan bot.</li><li>Jangan menaruh bot token di kode browser, Android APK, atau response publik.</li><li>Batasi ukuran media dan payload; selalu tangani HTTP 401/403/404/413/429/5xx.</li><li>Jangan mengirim spam, mengumpulkan data pribadi tanpa alasan, atau menyimpan konten yang tidak dibutuhkan.</li><li>API bot pada rilis ini menerima pesan DM privat. Tidak ada izin grup yang boleh diasumsikan.</li></ul></section></div></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

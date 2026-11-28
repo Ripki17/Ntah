@@ -1,0 +1,48 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.5.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.5.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Release Notes — R,K,A CHAT v2.5.0</h1>
+<h2>Yang bertambah</h2>
+<h3>WhatsApp-style chat interactions (Web)</h3>
+<ul>
+<li>Reply pesan melalui composer berikutnya.</li>
+<li>Reaction, star/simpan, forward, edit pesan sendiri, dan delete-for-everyone.</li>
+<li>Pencarian dalam daftar pesan yang sedang dimuat.</li>
+<li>Typing indicator berbasis event API/Socket.IO.</li>
+<li>Read receipt dan opsi mematikan read receipt untuk chat pribadi. Grup tetap mengirim read receipt.</li>
+</ul>
+<h3>Stories</h3>
+<ul>
+<li>Tampilan status teks/foto 24 jam di Web.</li>
+<li>Status dapat memuat judul artis dan tautan Apple Music/Spotify/YouTube Music.</li>
+<li>Pengguna dapat menyukai status, melihat jumlah views pada status sendiri, dan menghapus status.</li>
+<li>Audio tidak disalin atau di-host; UI hanya menyimpan metadata serta tautan layanan.</li>
+</ul>
+<h3>Discord-style communities</h3>
+<ul>
+<li>UI Android dan Web untuk workspace/server dan channel.</li>
+<li>Role dan channel permission tetap diputuskan backend.</li>
+<li>Android mendukung membuat/join server publik, membuat channel/role/invite, mengelola role anggota, membaca dan mengirim pesan channel, thread, polling, reaction, edit, dan delete.</li>
+<li>Thread reply memeriksa keanggotaan, viewChannel, readMessageHistory, dan sendInThreads.</li>
+</ul>
+<h3>Voice channel SFU</h3>
+<ul>
+<li>Voice channel workspace dapat membuat/menggunakan room LiveKit yang sama di Android dan Web.</li>
+<li>Akses dicek melalui membership dan izin channel <code>connectVoice</code> serta <code>speak</code>.</li>
+<li>Host atau pemilik/admin server dengan permission yang sesuai dapat mengakhiri room.</li>
+<li>Batas peserta dan TTL room mengikuti konfigurasi server.</li>
+</ul>
+<h3>Android REST session fix</h3>
+<ul>
+<li>Native device token ditukar melalui <code>/api/auth/native-exchange</code> menjadi JWT REST singkat.</li>
+<li>JWT cache dipisahkan menurut ID akun dan ditukar dengan mutex agar permintaan paralel tidak membuat banyak exchange.</li>
+<li>GroupCallActivity memakai helper REST yang sama.</li>
+</ul>
+<h2>Yang belum selesai untuk parity luas</h2>
+<ul>
+<li>Signal Protocol/Double Ratchet, verifikasi fingerprint, multi-device key sync/recovery, dan enkripsi lampiran untuk E2EE produksi.</li>
+<li>PostgreSQL schema relasional penuh, migrasi data deterministik, multi-writer, backup/restore staging.</li>
+<li>Pengujian real-device SFU, TURN, mobile network handoff, screen sharing saat group call, dan interop Android-Web teruji.</li>
+<li>Discord-grade voice moderation, presence/roster live, server events, scheduled events, advanced forum workflows, dan moderation automation.</li>
+<li>Telegram-grade bot sandbox/marketplace review, large channel scale, advanced media pipeline, dan public API stability.</li>
+<li>WhatsApp-grade multi-device guarantees, production push reliability, full backup/restore UX, dan broad device QA.</li>
+</ul>
+<p>Release source ini tidak berarti 100% parity atau build release tersertifikasi.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

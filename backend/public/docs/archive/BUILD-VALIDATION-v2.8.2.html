@@ -1,0 +1,11 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v2.8.2 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v2.8.2</h1></header><main class="wrap"><article class="panel markdown"><h1>Build validation — v2.8.2</h1>
+<ul>
+<li>Backend <code>npm run check</code>: PASS.</li>
+<li>Backend <code>npm run test:unit</code>: PASS, 97/97 tests.</li>
+<li>Android modified layout XML parsing: PASS for <code>fragment_list.xml</code>, <code>item_chat.xml</code>, <code>activity_main.xml</code>, and <code>activity_chat.xml</code>.</li>
+<li>Android Gradle compilation: NOT COMPLETED. The command <code>./gradlew :app:compileReleaseKotlin --no-daemon --stacktrace</code> stopped at wrapper distribution download because <code>services.gradle.org</code> could not be resolved (<code>java.net.UnknownHostException</code>).</li>
+<li>APK output: NOT PRODUCED.</li>
+<li>Two-account Android/Web staging: NOT RUN.</li>
+</ul>
+<p>A successful backend unit suite is not evidence that the Android application compiles or that live cross-client behavior has been verified. Run the Android Gradle build and staging checklist in an environment with Gradle network access before production rollout.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,227 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PARITY MATRIX v2.6.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>PARITY MATRIX v2.6.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Parity Matrix — R,K,A CHAT v2.6.0</h1>
+<p><strong>Makna status:</strong> “Ada” berarti ada implementasi source/UI untuk alur yang disebut; bukan berarti semua perilaku, skala, UX, atau protokol platform acuan identik. “Parsial” berarti alur terbatas atau masih membutuhkan integrasi/pengujian. “Belum” berarti belum diimplementasikan atau tidak dapat diverifikasi.</p>
+<h2>WhatsApp-inspired</h2>
+<table>
+<thead>
+<tr>
+  <th>Kapabilitas</th>
+  <th>Status</th>
+  <th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chat pribadi dan grup</td>
+  <td>Ada</td>
+  <td>Fondasi chat native/Web dari versi sebelumnya.</td>
+</tr>
+<tr>
+  <td>Reply, edit, delete, forward, reaction</td>
+  <td>Ada/parsial</td>
+  <td>Ada di sejumlah permukaan; belum seluruh UX lintas platform identik.</td>
+</tr>
+<tr>
+  <td>Typing dan read receipts</td>
+  <td>Ada/parsial</td>
+  <td>Dukungan API/Web; pengaturan dan behavior tidak seluruhnya identik.</td>
+</tr>
+<tr>
+  <td>Foto, file, dokumen, preview</td>
+  <td>Parsial</td>
+  <td>Format, ukuran, upload resumable, transcoding, dan CDN belum setara.</td>
+</tr>
+<tr>
+  <td>Status/story teks/foto dan music metadata</td>
+  <td>Ada/parsial</td>
+  <td>Lagu menggunakan metadata/link layanan eksternal, bukan streaming katalog berlisensi.</td>
+</tr>
+<tr>
+  <td>Live location</td>
+  <td>Parsial</td>
+  <td>Ada alur start/update/stop; lifecycle native/background dan peta perlu uji perangkat.</td>
+</tr>
+<tr>
+  <td>Device linking / Web</td>
+  <td>Parsial</td>
+  <td>QR pairing dan Web Client ada; belum semua device/session behavior.</td>
+</tr>
+<tr>
+  <td>Multi-device E2EE</td>
+  <td>Belum</td>
+  <td>Envelope scaffold tidak sama dengan protokol E2EE produksi.</td>
+</tr>
+<tr>
+  <td>Voice/video calls</td>
+  <td>Parsial</td>
+  <td>Integrasi signaling/SFU ada, real-world interop belum tersertifikasi.</td>
+</tr>
+<tr>
+  <td>Channel/broadcast</td>
+  <td>Parsial</td>
+  <td>Fitur channel dan posting tersedia, belum semua broadcast analytics/limits.</td>
+</tr>
+</tbody>
+</table>
+<h2>Telegram-inspired</h2>
+<table>
+<thead>
+<tr>
+  <th>Kapabilitas</th>
+  <th>Status</th>
+  <th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Public/private channels</td>
+  <td>Ada/parsial</td>
+  <td>Implementasi channel dan membership; scale/discovery belum setara.</td>
+</tr>
+<tr>
+  <td>Stories</td>
+  <td>Ada/parsial</td>
+  <td>Teks/foto, views/likes dan tautan musik pada versi sebelumnya.</td>
+</tr>
+<tr>
+  <td>Chat folders</td>
+  <td>Ada</td>
+  <td>Folder dasar tersedia; smart filters/sync edge cases perlu QA.</td>
+</tr>
+<tr>
+  <td>Bot API dan SDK R,K,A</td>
+  <td>Parsial</td>
+  <td>Webhook, long polling, SDK, inline-result catalog tersedia; belum seluruh Bot API Telegram.</td>
+</tr>
+<tr>
+  <td>Inline bot results</td>
+  <td>Parsial</td>
+  <td>Listing hasil yang dipublikasikan bot; bukan runtime bot arbitrer di aplikasi.</td>
+</tr>
+<tr>
+  <td>File and media delivery</td>
+  <td>Parsial</td>
+  <td>Preview/unduhan dasar; belum CDN/global large-file infrastructure.</td>
+</tr>
+<tr>
+  <td>Secret chats / E2EE</td>
+  <td>Belum</td>
+  <td>Tidak ada klaim E2EE produksi.</td>
+</tr>
+<tr>
+  <td>Payments, Mini Apps, translation and full ecosystem</td>
+  <td>Belum/parsial</td>
+  <td>Tidak seluruhnya tersedia.</td>
+</tr>
+</tbody>
+</table>
+<h2>Discord-inspired</h2>
+<table>
+<thead>
+<tr>
+  <th>Kapabilitas</th>
+  <th>Status</th>
+  <th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Servers / workspaces</td>
+  <td>Ada</td>
+  <td>Create, join, invites.</td>
+</tr>
+<tr>
+  <td>Roles and hierarchy</td>
+  <td>Ada</td>
+  <td>Backend permission checks dan hierarchy.</td>
+</tr>
+<tr>
+  <td>Per-channel permission overrides</td>
+  <td>Ada</td>
+  <td>Termasuk stage speak override.</td>
+</tr>
+<tr>
+  <td>Text, announcement, forum channels</td>
+  <td>Ada/parsial</td>
+  <td>Thread/poll/message actions tersedia; forum UX masih terbatas.</td>
+</tr>
+<tr>
+  <td>Voice channels</td>
+  <td>Ada/parsial</td>
+  <td>LiveKit SFU, perlu deployment dan QA perangkat.</td>
+</tr>
+<tr>
+  <td>Stage channels</td>
+  <td>Ada/parsial</td>
+  <td>Listener, speaker request, approval/deny, publish permission.</td>
+</tr>
+<tr>
+  <td>Screen share in group call</td>
+  <td>Parsial</td>
+  <td>Web group room only; native Android group share belum ada.</td>
+</tr>
+<tr>
+  <td>Events and RSVP</td>
+  <td>Ada</td>
+  <td>Create/update/cancel/RSVP dengan UI Web/Android.</td>
+</tr>
+<tr>
+  <td>Auto moderation</td>
+  <td>Parsial</td>
+  <td>Keyword, links, mention spam, caps, repeated messages; bukan classifier AI atau threat intel.</td>
+</tr>
+<tr>
+  <td>Bot ratings / reviews</td>
+  <td>Ada</td>
+  <td>Rating/komentar sederhana; bukan store/sandbox developer penuh.</td>
+</tr>
+<tr>
+  <td>Presence, scheduled events automation, integrations and rich stage tools</td>
+  <td>Belum/parsial</td>
+  <td>Perlu iterasi lanjut.</td>
+</tr>
+</tbody>
+</table>
+<h2>Platform-level blockers</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Status</th>
+  <th>Dampak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Android/ Web UI parity</td>
+  <td>Parsial</td>
+  <td>Beberapa fitur baru sudah tersedia pada keduanya; tidak semua layar/aksi sinkron.</td>
+</tr>
+<tr>
+  <td>Admin Android</td>
+  <td>Terbatas pada administrasi</td>
+  <td>Bukan client sosial parity.</td>
+</tr>
+<tr>
+  <td>Production E2EE</td>
+  <td>Belum</td>
+  <td>Jangan promosikan private chat sebagai E2EE.</td>
+</tr>
+<tr>
+  <td>Normalized PostgreSQL</td>
+  <td>Belum</td>
+  <td>Runtime masih snapshot JSONB single-writer.</td>
+</tr>
+<tr>
+  <td>Android build and runtime</td>
+  <td>Belum diverifikasi</td>
+  <td>Belum ada APK build/install/cold-start test dalam lingkungan ini.</td>
+</tr>
+<tr>
+  <td>SFU capacity/interop</td>
+  <td>Belum diverifikasi</td>
+  <td>Perlu LiveKit/TURN staging, device matrix, dan load test.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kesimpulan:</strong> v2.6.0 memperluas fitur Discord-style komunitas dan stage moderation, tetapi belum 100% parity dengan WhatsApp, Telegram, atau Discord. Platform acuan berubah terus dan memiliki fitur proprietary serta sistem backend berskala besar; parity hanya dapat diklaim terhadap daftar requirement yang terdefinisi dan lulus pengujian satu per satu.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

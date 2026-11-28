@@ -1,0 +1,23 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>RKA BOT API · R,K,A CHAT Docs</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">R,K,A CHAT DOCUMENTATION</div><h1>RKA BOT API</h1><p>Dokumentasi proyek R,K,A CHAT. Gunakan schema/API runtime yang sesuai dengan versi backend yang terpasang.</p></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT Bot API v1</h1>
+<p>Dokumentasi ini merujuk pada implementasi backend yang disertakan dalam project.</p>
+<h2>Base URL</h2>
+<p><code>https://rkachat.rkadesignpanel.my.id</code></p>
+<h2>Authorization</h2>
+<p>Semua request Bot API membutuhkan <code>Authorization: Bearer BOT_TOKEN</code>, kecuali endpoint pairing. Token dibuat melalui pairing resmi. Jangan gunakan JWT akun pengguna.</p>
+<h2>Pairing</h2>
+<p><code>POST /api/bot/v1/pair</code> menerima <code>{&quot;code&quot;:&quot;10_HEX_CHARACTERS&quot;}</code>. Kode berlaku sepuluh menit dan hanya bisa dipakai satu kali. Response berisi bot <code>id</code>, <code>ownerId</code>, dan token. Simpan token ke secret manager.</p>
+<h2>Receive updates</h2>
+<p><code>GET /api/bot/v1/updates?offset=0&amp;limit=50</code> menerima update privat. <code>limit</code> dibatasi 1–100. Setelah update diproses, simpan <code>update_id</code> dan gunakan sebagai offset berikutnya. Update berisi <code>message_id</code>, <code>from</code>, <code>chat</code>, <code>date</code>, <code>text</code>, <code>message_type</code>, <code>payload</code>, <code>media_id</code>, dan data quote bila tersedia.</p>
+<h2>Send text</h2>
+<p><code>POST /api/bot/v1/sendMessage</code> body: <code>{&quot;chat_id&quot;:&quot;USER_ID&quot;,&quot;text&quot;:&quot;Halo&quot;}</code>. Bot hanya dapat membalas pengguna yang sudah memulai percakapan.</p>
+<h2>Upload media</h2>
+<p><code>POST /api/bot/v1/media</code> menerima raw bytes dengan <code>Content-Type: application/octet-stream</code>, <code>X-Content-Type</code>, dan <code>X-File-Name</code>. Server mengembalikan <code>media_id</code>. Hanya MIME allowlist yang diterima.</p>
+<h2>Send structured message</h2>
+<p><code>POST /api/bot/v1/sendStructuredMessage</code> body memuat <code>chat_id</code>, <code>type</code>, dan <code>payload</code> object untuk tipe terstruktur. Payload dibatasi 64 KB; jumlah item dan field divalidasi berdasarkan type. Media harus merujuk <code>media_id</code> milik bot.</p>
+<h2>Webhook</h2>
+<p><code>POST /api/bot/v1/setWebhook</code> body <code>{&quot;url&quot;:&quot;https://bot.example/webhook&quot;}</code> untuk aktifkan atau <code>{&quot;url&quot;:&quot;&quot;}</code> untuk matikan. Secret hanya ditampilkan ketika dibuat/dirotasi. Verifikasi timestamp dan HMAC SHA-256 sesuai <code>BOT-WEBHOOKS.html</code>.</p>
+<h2>Message type status</h2>
+<p>Gunakan <code>/api/bot/v1/schema</code> dan <code>developers/message-types.html</code>. Status <code>sendable</code> dapat dikirim ke API publik. <code>schema_only</code> tidak dapat dikirim. <code>internal</code> adalah bagian internal protokol. <code>form_response</code> server-generated.</p>
+<h2>Privacy boundary</h2>
+<p>Bot API versi ini memproses pesan DM. Jangan mengasumsikan bot dapat membaca grup, riwayat penuh, atau data perangkat. Media dan pesan hanya tersedia sesuai otorisasi.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

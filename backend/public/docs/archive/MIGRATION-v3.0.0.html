@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIGRATION v3.0.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>MIGRATION v3.0.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Migration guide v3.0.0</h1>
+<h2>Before deployment</h2>
+<ol>
+<li>Back up the complete <code>DATA_DIR</code> and database snapshot.</li>
+<li>Preserve the existing <code>.env</code>, <code>client-android/google-services.json</code>, Android signing keystore, <code>release.properties</code>, server URL configuration, and SMTP/Firebase credentials. They are not replaced by this source release.</li>
+<li>Deploy to a staging instance first. This backend retains a single-writer state model; do not start multiple Node workers against the same JSON/JSONB state store.</li>
+<li>Use Node.js 20+, run <code>npm install</code>, <code>npm run check</code>, <code>npm run test:unit</code>, then start one backend process.</li>
+<li>Ensure the runtime can write to <code>DATA_DIR</code>, including the temporary upload directory.</li>
+</ol>
+<h2>New optional environment settings</h2>
+<pre><code class="language-dotenv"># GIF search (Tenor)
+TENOR_API_KEY=
+
+# Automatic speech transcription; HTTPS OpenAI-compatible multipart endpoint
+TRANSCRIPTION_API_URL=
+TRANSCRIPTION_API_KEY=
+TRANSCRIPTION_MODEL=whisper-1
+</code></pre>
+<p>FFmpeg must be installed on the server and built with the encoders/filters required for the operation. Sticker creation specifically requires <code>libwebp</code>. Live audio requires a separate LiveKit deployment and the existing <code>LIVEKIT_URL</code>, <code>LIVEKIT_API_KEY</code>, <code>LIVEKIT_API_SECRET</code>, plus suitable TURN/network configuration.</p>
+<h2>Data compatibility</h2>
+<p>v3.0.0 extends the state collections for message edits, scheduled recurrence metadata, public profile handles, social event records and RSVPs, transcript records, sticker pack installation, media version records, and album metadata. Startup normalization initializes missing collections. Existing conversation and user records are not intentionally rewritten to remove prior fields. Keep a pre-upgrade backup so rollback can restore the full previous state.</p>
+<h2>Android</h2>
+<ul>
+<li>Android <code>versionCode</code> is 300 and <code>versionName</code> is <code>3.0.0</code>.</li>
+<li>Build using the existing project signing configuration and preserve the current application ID.</li>
+<li>This package contains source only; no APK has been validated or included. Do not distribute an APK until a local/CI Gradle build and device regression pass.</li>
+</ul>
+<h2>Rollback</h2>
+<p>Stop the backend, restore the pre-upgrade <code>DATA_DIR</code> snapshot and prior source release, restore the previous <code>.env</code> and signing configuration, then start a single backend process. Do not attempt a partial JSON/JSONB state rollback while v3 is running.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

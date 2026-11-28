@@ -1,0 +1,47 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIGRATION v2.9.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>MIGRATION v2.9.0</h1></header><main class="wrap"><article class="panel markdown"><h1>v2.9.0 upgrade and compatibility notes</h1>
+<h2>Before upgrading</h2>
+<ol>
+<li>Stop the backend and create a full backup of <code>DATA_DIR</code> (database file, media, and temporary upload data). If PostgreSQL is enabled, take a database snapshot too.</li>
+<li>Keep the existing <code>.env</code>, <code>JWT_SECRET</code>, <code>ADMIN_PASSWORD</code>, SMTP values, Firebase service-account file, and Android signing keystore. Do not replace these with package defaults.</li>
+<li>Keep the same Android application ID and signing key. The source sets <code>versionCode 290</code> and <code>versionName 2.9.0</code>; it does not include an APK.</li>
+<li>Do not run two backend writers against the same JSON or PostgreSQL state. The PostgreSQL adapter still uses a single-writer JSONB snapshot.</li>
+</ol>
+<h2>Data compatibility</h2>
+<ul>
+<li>Existing database records are normalized on startup. Missing <code>sessions</code> and <code>mediaUploads</code> arrays are initialized automatically; existing users, conversations, messages, devices and media are retained.</li>
+<li>Existing JWTs without a <code>sid</code> remain accepted until their previous expiry/auth-version checks reject them. They are reported as legacy by <code>GET /api/sessions</code>; after users log in again, the new session is tracked and can be revoked individually.</li>
+<li>New user login and browser exchange flows issue seven-day session-bound JWTs. The backend maintains at most 20 active sessions per account.</li>
+<li>Password recovery invalidates previous sessions and native device credentials. Logout-all also revokes public E2EE device bundles and removes registered push tokens.</li>
+<li>Upload sessions live under <code>DATA_DIR/uploads</code>, expire after 24 hours, and are owner-scoped. Preserve this directory while an upload is in progress; terminal/expired chunks are cleaned automatically.</li>
+</ul>
+<h2>API changes</h2>
+<h3>Session inventory</h3>
+<p><code>GET /api/sessions</code> now returns:</p>
+<pre><code class="language-json">{
+  &quot;sessions&quot;: [],
+  &quot;devices&quot;: [],
+  &quot;legacyTokenActive&quot;: false
+}
+</code></pre>
+<p><code>DELETE /api/sessions/:id</code> revokes one JWT session. <code>DELETE /api/devices/:id</code> revokes the device, its associated sessions and push tokens. <code>POST /api/auth/logout-all</code> invalidates all account sessions/devices.</p>
+<h3>E2EE public key directory</h3>
+<p><code>GET /api/e2ee/bundles/:userId</code> intentionally no longer exposes the full <code>oneTimePreKeys</code> array. It returns a remaining count. Clients that implement a compatible key protocol must claim one key using:</p>
+<p><code>POST /api/e2ee/bundles/:userId/:deviceId/claim</code></p>
+<p>Body:</p>
+<pre><code class="language-json">{
+  &quot;requestId&quot;: &quot;stable-idempotency-id&quot;,
+  &quot;requesterDeviceId&quot;: &quot;published-device-id&quot;
+}
+</code></pre>
+<p>The requester device must have an active public bundle. Reuse the same <code>requestId</code> for an HTTP retry. This server-side directory mechanism does not itself encrypt chats and does not replace the Signal Protocol client work.</p>
+<h3>Android native media uploads</h3>
+<p>The updated Android client uses <code>/media/uploads/init</code>, <code>/media/uploads/:id/chunks/:index</code>, and <code>/media/uploads/:id/complete</code> with the existing native device authorization header. Existing <code>/media/:id</code> raw upload remains available for older installed clients.</p>
+<h2>Rollback</h2>
+<ol>
+<li>Stop the application.</li>
+<li>Restore the pre-upgrade <code>DATA_DIR</code> snapshot (and PostgreSQL snapshot when used).</li>
+<li>Restore the previous source package and <code>.env</code> separately.</li>
+<li>Do not roll back only application code while keeping a half-upgraded data directory unless the migration has been validated in staging.</li>
+</ol>
+<p>The v2.9.0 changes are additive to the JSON state model, but production rollback still requires a tested data backup.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

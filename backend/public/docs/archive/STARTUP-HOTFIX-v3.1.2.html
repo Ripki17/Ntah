@@ -1,0 +1,35 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STARTUP HOTFIX v3.1.2 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>STARTUP HOTFIX v3.1.2</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v3.1.2 — Backend startup hotfix</h1>
+<h2>Issue fixed</h2>
+<p>The backend registered <code>registerExtendedPlatformRoutes()</code> before <code>MAX_UPLOAD_BYTES</code> had been initialized. Because the value was passed directly (not through a deferred callback), Node.js raised:</p>
+<p><code>ReferenceError: Cannot access 'MAX_UPLOAD_BYTES' before initialization</code></p>
+<p>That stopped the process during module loading, before the HTTP server could listen.</p>
+<h2>Changes</h2>
+<ul>
+<li>Moved <code>MEDIA_DIR</code> initialization and creation before route registration.</li>
+<li>Moved the bounded <code>MAX_UPLOAD_BYTES</code> initialization before route registration.</li>
+<li>Kept the existing upload policy: minimum 1 MiB, maximum 100 MiB, default 25 MiB.</li>
+<li>Added a 25 MiB fallback if <code>MAX_UPLOAD_BYTES</code> is set to a non-numeric value.</li>
+<li>Made <code>settings.maxUploadBytes</code> use the same effective value as upload routes.</li>
+<li>Added a regression test for declaration order.</li>
+<li>Kept existing backup database and media files in <code>backend/data</code> unchanged.</li>
+<li>Did not apply <code>npm audit fix --force</code>; that command can introduce unrelated breaking dependency changes and is not the cause of this startup crash.</li>
+</ul>
+<h2>Validation</h2>
+<ul>
+<li><code>node --check server.js</code> — PASS</li>
+<li><code>npm run check</code> — PASS</li>
+<li><code>npm run test:unit</code> — PASS (144 tests)</li>
+<li>Static startup-order regression check — PASS</li>
+</ul>
+<p>The environment used to prepare this archive did not contain installed backend dependencies, so a full live <code>node server.js</code> boot was not performed here. Install dependencies in the panel/container first, then start the application.</p>
+<h2>Deployment</h2>
+<ol>
+<li>Stop the current application.</li>
+<li>Make a copy of the existing <code>backend/data</code> directory.</li>
+<li>Replace the project source with this v3.1.2 archive, or replace only the <code>backend</code> directory using the backend-only archive.</li>
+<li>Preserve the existing <code>.env</code> and set/verify <code>DATA_DIR</code>, <code>DB_DRIVER</code>, <code>JWT_SECRET</code>, <code>ADMIN_USERNAME</code>, and <code>ADMIN_PASSWORD</code> for the deployment.</li>
+<li>Run <code>npm install</code> in the backend folder if dependencies are not already installed.</li>
+<li>Start with <code>npm start</code>.</li>
+</ol>
+<p>Do not use <code>npm audit fix --force</code> as a workaround for this ReferenceError.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

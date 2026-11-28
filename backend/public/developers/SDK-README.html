@@ -1,0 +1,60 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>SDK README · R,K,A CHAT Docs</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/developers/ai-rich-blocks.html">AI rich blocks</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">R,K,A CHAT DOCUMENTATION</div><h1>SDK README</h1><p>Dokumentasi proyek R,K,A CHAT. Gunakan schema/API runtime yang sesuai dengan versi backend yang terpasang.</p></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT Bot SDK</h1>
+<p>Node.js 20+ SDK for building bots on the <strong>R,K,A CHAT Bot API</strong>. It uses R,K,A CHAT's own bot token and API; it is not a WhatsApp Baileys fork and does not connect to WhatsApp's protocol.</p>
+<h2>Create a bot</h2>
+<ol>
+<li>Open R,K,A CHAT Android and open <strong>Bot saya</strong>.</li>
+<li>Create a bot, copy its token, and keep the token private.</li>
+<li>Copy <code>templates/</code> to a new folder.</li>
+<li>Install Node.js 20+, copy <code>.env.example</code> to <code>.env</code>, and fill in <code>BOT_TOKEN</code> and <code>RKA_CHAT_API</code>.</li>
+<li>Run <code>npm install</code> and <code>npm start</code>.</li>
+</ol>
+<p>The API permits a bot to reply only to a user who has started a conversation with the bot. Never ask users for passwords or OTP codes. Do not commit bot tokens.</p>
+<h2>Minimal example</h2>
+<pre><code class="language-js">const { RkaChatBot } = require('./sdk/rka-chat-bot');
+const bot = new RkaChatBot({ token: process.env.BOT_TOKEN });
+
+bot.start(async (ctx) =&gt; {
+  if (ctx.text === '/start') await ctx.reply('Halo dari R,K,A CHAT!');
+});
+
+bot.launch().catch(console.error);
+</code></pre>
+<h2>SDK surface</h2>
+<ul>
+<li><code>await bot.getMessageSchema()</code> — read the versioned message types and API capability flags.</li>
+<li><code>bot.sendStructuredMessage(message)</code> — send a validated text, media, or structured RKA envelope.</li>
+<li><code>ctx.replyWithStructuredMessage(type, payload, options)</code> — reply with a structured message from an update handler.</li>
+<li><code>ctx.sendStructuredMessage(message)</code> — send any currently enabled structured message to the current chat.</li>
+<li><code>bot.start(handler)</code> — register the update handler.</li>
+<li><code>await bot.launch()</code> — verify bot token and start long polling.</li>
+<li><code>await bot.stop()</code> — stop polling cleanly.</li>
+<li><code>ctx.update</code>, <code>ctx.message</code>, <code>ctx.chat</code>, <code>ctx.from</code>, <code>ctx.text</code> — update data.</li>
+<li><code>ctx.reply(text)</code> / <code>ctx.sendMessage(text)</code> — send a text response.</li>
+<li><code>ctx.replyWithPhoto(file, options)</code> — send an image.</li>
+<li><code>ctx.replyWithAudio(file, options)</code> — send audio.</li>
+<li><code>ctx.replyWithVideo(file, options)</code> — send video.</li>
+<li><code>ctx.replyWithDocument(file, options)</code> — send a document.</li>
+<li><code>ctx.replyWithSticker(file, options)</code> — send a sticker.</li>
+</ul>
+<p>Media input may be a local file path, <code>Buffer</code>, or <code>Uint8Array</code>. <code>options</code> can include <code>filename</code>, <code>mime</code>, <code>caption</code>, and <code>duration</code>.</p>
+<h2>REST API</h2>
+<ul>
+<li><code>GET /api/bot/v1/me</code></li>
+<li><code>GET /api/bot/v1/updates?offset=0&amp;limit=100</code></li>
+<li><code>POST /api/bot/v1/sendMessage</code></li>
+<li><code>POST /api/bot/v1/media</code> (raw bytes)</li>
+<li><code>POST /api/bot/v1/sendStructuredMessage</code> — validated structured JSON envelope.</li>
+<li><code>POST /api/bot/v1/sendMedia</code></li>
+<li><code>GET /api/bot/v1/media/:id</code></li>
+</ul>
+<p>See <code>../../docs/API-REFERENCE.md</code> and <code>../../docs/MESSAGE-PROTOCOL.md</code> for request and schema details. The backend supports long polling in this SDK. Webhook delivery and the bot marketplace are supported. Inline mode in this release is a curated/static result catalog (not an arbitrary code execution environment): configure it with <code>setInlineResults</code>, publish with <code>setPublic</code>, and let users install the bot before they can insert a result. QR user-account pairing is for human multi-device sessions, not bot execution.</p>
+<h2>Security</h2>
+<p>Store the token in an environment variable or secret manager. Rotate it immediately if exposed. Keep dependencies updated and validate user-supplied input. The SDK intentionally does not expose admin access or private chat history.</p>
+<h2>Webhook mode</h2>
+<pre><code class="language-js">const result = await bot.setWebhook('https://your-public-host.example/rka/webhook');
+console.log('Save this signing secret in your secret manager:', result.secret);
+// To fall back to long polling:
+await bot.deleteWebhook();
+</code></pre>
+<p>For Express, preserve the raw body before JSON parsing and verify <code>X-RKA-Timestamp</code> and <code>X-RKA-Signature</code> with <code>RkaChatBot.verifyWebhook(rawBody, timestamp, signature, secret)</code>. See <code>../../docs/BOT-WEBHOOKS.md</code>.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html><section><h2>v3.9.0 Workflow Rich Helpers</h2><p>New helpers: <code>replyWithBotWorkflowCard</code>, <code>replyWithApprovalRequest</code>, <code>replyWithApprovalResponse</code>, <code>replyWithWorkflowStepUpdate</code>, <code>replyWithCodeDiffCard</code>, <code>replyWithVoiceTranscriptionCard</code>, <code>replyWithCollaborativeCanvasSnapshot</code>, <code>replyWithAutomationRecipeCard</code>. They use bounded structured payloads and never execute message content.</p><p><a href="workflow-rich-v3.9.0.html">Workflow Rich Types documentation</a></p></section>

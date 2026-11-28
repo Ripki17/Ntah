@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v3.0.6 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v3.0.6</h1></header><main class="wrap"><article class="panel markdown"><h1>Build validation — v3.0.6</h1>
+<h2>CI errors addressed</h2>
+<p>The supplied Gradle 8.13 log reached <code>:app:compileReleaseKotlin</code> and reported:</p>
+<ul>
+<li>unresolved <code>JSONArray</code> / <code>JSONObject</code> and consequent unresolved JSON accessors/type inference in <code>Main.kt</code>;</li>
+<li>unresolved <code>setItems</code> and related lambda inference at the folder action, which occurred in the same unresolved-JSON block and should be re-evaluated by Kotlin after the imports are restored;</li>
+<li>unresolved <code>singleLine</code> in <code>SocialDiscoveryActivity.kt</code>.</li>
+</ul>
+<p>Source changes: explicit <code>org.json.JSONArray</code> and <code>org.json.JSONObject</code> imports in <code>Main.kt</code>; explicit <code>Array&lt;CharSequence&gt;</code> plus <code>DialogInterface.OnClickListener</code> for the chat-folder dialog; and <code>setSingleLine(true)</code> in <code>SocialDiscoveryActivity.kt</code>.</p>
+<h2>Local validation</h2>
+<ul>
+<li>Backend <code>npm run check</code>: PASS.</li>
+<li>Backend <code>npm run test:unit</code>: 137 passed, 0 failed.</li>
+<li>A new Gradle compile could not start in this container because <code>services.gradle.org</code> could not be resolved (<code>UnknownHostException</code>).</li>
+</ul>
+<h2>Required CI confirmation</h2>
+<p>Upload this source and rerun <code>./gradlew assembleRelease --no-daemon --stacktrace</code>. Confirm that <code>:app:compileReleaseKotlin</code> passes. This document intentionally does not claim that the APK has been built. If CI reports a new independent Kotlin error after these diagnostics are cleared, use that fresh output for the next targeted correction.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

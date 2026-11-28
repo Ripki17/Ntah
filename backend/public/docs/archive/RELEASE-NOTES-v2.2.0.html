@@ -1,0 +1,33 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.2.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.2.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.2.0 — continuation release</h1>
+<h2>Added in source</h2>
+<ul>
+<li>Web QR device pairing: browser requests a one-time code over <code>/native</code>, renders a QR payload <code>rka-chat://link/&lt;code&gt;</code>, Android confirms the device, and browser exchanges its approved device credential for a JWT.</li>
+<li>Pairing code entropy increased to 64 bits (16 hex characters) and existing 120-second expiry/single-use behavior retained.</li>
+<li>Live location REST lifecycle: start, update, list, stop; owner-only updates/stops; per-conversation visibility; selectable 5-minute to 8-hour expiry. Web Client has separate one-time and live-location controls and browser watch-position updates no more than every 5 seconds.</li>
+<li>Server-generated Open Graph/Twitter metadata link preview with authenticated rate limiting, HTTPS-only URLs, DNS/IP private-range rejection, no redirects, HTML MIME allowlist, 512 KiB response cap, seven-second timeout and ten-minute cache.</li>
+<li>Bot webhook set/get/delete support, HMAC-SHA256 signatures, timestamp, public HTTPS URL validation, disabled redirects, five-second delivery timeout, and polling fallback on failure.</li>
+<li>Bot SDK <code>setWebhook</code>, <code>deleteWebhook</code>, and raw-body signature verification helper.</li>
+<li>Additional security and deployment documentation for QR pairing, live location, link-preview SSRF boundaries, bot webhooks, E2EE and PostgreSQL release gates.</li>
+</ul>
+<h2>Validation boundary</h2>
+<ul>
+<li>JavaScript syntax and unit-level helper checks are run when Node is available.</li>
+<li>Full server integration, DNS edge cases, SMTP, web socket QR pairing on real Android, browser geolocation permissions, webhook external delivery, APK Gradle compilation, and device crash QA remain deployment/staging checks.</li>
+<li>E2EE and PostgreSQL runtime are intentionally not claimed as implemented; see <code>backend/docs/E2EE-AND-POSTGRES-ROADMAP.md</code>.</li>
+</ul>
+<h2>Additional Web calling update</h2>
+<ul>
+<li><p>Direct one-to-one voice/video call UI in the Web Client.</p>
+</li>
+<li><p>Incoming call accept/reject, microphone/camera controls, and video-call screen sharing.</p>
+</li>
+<li><p>Authenticated per-user ICE configuration endpoint with short-lived TURN credentials when configured.</p>
+</li>
+<li><p>Group Web calls remain unsupported; a TURN service is needed for difficult NAT/firewall conditions.</p>
+</li>
+<li><p>Ringing call invitations expire after 45 seconds; call starts are rate-limited.</p>
+</li>
+<li><p>Live-location sessions are marked ended and their message is updated by a server expiry sweeper; browser page close also sends a best-effort authenticated stop request.</p>
+</li>
+</ul>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

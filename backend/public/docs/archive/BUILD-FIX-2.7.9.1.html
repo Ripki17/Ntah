@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD FIX 2.7.9.1 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD FIX 2.7.9.1</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT Android build fix — v2.7.9.1</h1>
+<p>This patch addresses the Kotlin compiler failures reported by the Android CI runs on 2026-11-25.</p>
+<h2>Client APK</h2>
+<ol>
+<li><code>GroupCallActivity.kt</code>: LiveKit 2.29.2 exposes <code>Room.events</code> through <code>EventListenable</code>; collect it with <code>io.livekit.android.events.collect</code> and a lambda. It is not a <code>kotlinx.coroutines.flow.Flow</code> and must not be passed a <code>FlowCollector</code>.</li>
+<li><code>Rich.kt</code>: <code>bindMediaBundle</code> now receives the <code>acc</code> accent color used to color sticker-pack rows, and the call site passes it through.</li>
+<li>Client version metadata: <code>versionCode=280</code>, <code>versionName=2.7.9.1</code>.</li>
+</ol>
+<h2>Admin APK</h2>
+<ol>
+<li><code>MainActivity.kt</code>: use <code>isFillViewport</code> for the <code>ScrollView</code> JavaBean property.</li>
+<li>Use <code>FrameLayout.LayoutParams</code> for the child hosted by <code>ScrollView</code>.</li>
+<li>Replace the <code>androidx.core.graphics.ColorUtils</code> dependency with the platform <code>Color.argb</code> / RGB helpers; the admin module does not declare AndroidX Core.</li>
+<li>Use <code>topMargin</code> instead of the nonexistent <code>marginTop</code> layout parameter.</li>
+<li>Admin version metadata: <code>versionCode=262</code>, <code>versionName=2.6.2</code>.</li>
+</ol>
+<h2>Validation status</h2>
+<ul>
+<li>Source-level checks for the reported unresolved references: passed.</li>
+<li>Backend JavaScript checks and unit tests: rerun separately; they do not compile Android Kotlin.</li>
+<li>Android APK compilation: <strong>not verified in this container</strong>. The Gradle 8.13 wrapper could not fetch <code>services.gradle.org</code> because DNS/network access is unavailable here. Run the two <code>assembleRelease</code> tasks in CI to obtain the definitive APK build result.</li>
+</ul>
+<p>The original non-strippable JNI libraries warning is informational and was not changed by this patch.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

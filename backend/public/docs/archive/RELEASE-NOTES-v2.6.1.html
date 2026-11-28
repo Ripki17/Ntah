@@ -1,0 +1,14 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.6.1 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.6.1</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.6.1 — Android compiler hotfix</h1>
+<p>Patch release untuk memperbaiki compile error Kotlin yang terlihat pada CI v2.6.0.</p>
+<h3>Perubahan</h3>
+<ul>
+<li>Fix <code>ScrollView.isFillViewport</code> pada AccountAuth.</li>
+<li>Import Flow <code>collect</code> pada GroupCallActivity.</li>
+<li>Tambahkan deklarasi <code>musicChip</code> di StatusViewerActivity.</li>
+<li>Gunakan warna putih platform pada WorkspaceActivity.</li>
+<li>Hilangkan siklus inferensi return type melalui return type <code>Unit</code> eksplisit pada fungsi coroutine workspace.</li>
+<li>Bump Android Client dan Admin ke versionCode 261 / versionName 2.6.1.</li>
+</ul>
+<h3>Status</h3>
+<p>Source patch ditujukan untuk semua diagnostic Kotlin yang diberikan. Gradle compile setelah patch belum terverifikasi karena Gradle distribution tidak dapat diunduh di lingkungan authoring ini. Jangan menganggap APK sudah berhasil dibangun sampai CI dijalankan ulang.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

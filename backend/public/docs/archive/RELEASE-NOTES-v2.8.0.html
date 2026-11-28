@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELEASE NOTES v2.8.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>RELEASE NOTES v2.8.0</h1></header><main class="wrap"><article class="panel markdown"><h1>R,K,A CHAT v2.8.0 — Historical Rich Message milestone (superseded)</h1>
+<p>This document is retained only as a historical record of the initial unified Rich Message and composer work. Its HAWIYA deployment section described an incorrect WhatsApp/relay direction and is superseded by v2.8.1.</p>
+<h2>Shared Rich Message contract</h2>
+<ul>
+<li>Added the <code>rka.rich.v1</code> presentation envelope to REST message creation, native WebSocket delivery, Web realtime events, and legacy-message normalization.</li>
+<li>Preserved the semantic message <code>type</code> and Proto payload; poll, location, media, Story, commerce, and community records are not flattened into generic text.</li>
+<li>Internal protocol records such as receipts, key distribution, sync cursors, device/history sync, call control, and security events remain outside public chat bubbles.</li>
+<li>Original catalog at this milestone: 135 entries — 77 public sendable, 40 schema-only, 17 internal, and one server-only.</li>
+</ul>
+<h2>Composer</h2>
+<ul>
+<li>Consolidated the Web composer behind a plus/attach action sheet with grouped actions.</li>
+<li>Android attachment sheet uses grouped media, interaction, productivity, and message-tool sections.</li>
+</ul>
+<h2>HAWIYA correction</h2>
+<p>Do not deploy any v2.8.0 HAWIYA/WhatsApp bridge package. The correct conversion is the native R,K,A CHAT Bot API runtime included from v2.8.1 onward. See <code>RELEASE-NOTES-v2.8.1-NATIVE-HAWIYA.md</code> and <code>DEPLOY-QUICKSTART-v2.8.1.md</code>.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

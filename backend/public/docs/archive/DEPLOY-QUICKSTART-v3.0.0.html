@@ -1,0 +1,14 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEPLOY QUICKSTART v3.0.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>DEPLOY QUICKSTART v3.0.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Deployment quickstart v3.0.0</h1>
+<ol>
+<li>Back up <code>DATA_DIR</code>, <code>.env</code>, Firebase service account file, Android signing files and current source.</li>
+<li>Install Node.js 20+ and upload <code>backend/</code> to the Node app directory.</li>
+<li>Preserve <code>.env</code>; add optional <code>TENOR_API_KEY</code>, <code>TRANSCRIPTION_API_URL</code>, <code>TRANSCRIPTION_API_KEY</code>, and <code>TRANSCRIPTION_MODEL</code> only when those providers are configured.</li>
+<li>Install FFmpeg with libwebp support for media trim, GIF creation, and server-side sticker conversion.</li>
+<li>Configure the existing LiveKit SFU/TURN endpoints for voice rooms. Keep LiveKit secrets only on the server.</li>
+<li>Run <code>npm install</code>, <code>npm run check</code>, <code>npm run test:unit</code>, then start one backend instance.</li>
+<li>Use HTTPS/WSS reverse proxy. Forward <code>/native</code> and <code>/socket.io</code> WebSocket upgrades and allow write access only to <code>DATA_DIR</code>.</li>
+<li>Verify account login, Web + Android session list, a small media upload, recurring schedule creation/cancellation, sticker pack install/use, and event access in staging before production cutover.</li>
+<li>Build Android locally/CI with the existing keystore and verify a real device before releasing an APK. This package intentionally contains no unverified APK.</li>
+</ol>
+<p>Optional provider settings and exact operational boundaries are documented in <code>MIGRATION-v3.0.0.md</code> and <code>STATUS-v3.0.0.md</code>.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

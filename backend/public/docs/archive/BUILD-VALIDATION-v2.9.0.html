@@ -1,0 +1,68 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUILD VALIDATION v2.9.0 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>BUILD VALIDATION v2.9.0</h1></header><main class="wrap"><article class="panel markdown"><h1>Build and validation — v2.9.0</h1>
+<table>
+<thead>
+<tr>
+  <th>Check</th>
+  <th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Backend <code>npm run check</code></td>
+  <td>PASS</td>
+</tr>
+<tr>
+  <td>Backend <code>npm run test:unit</code></td>
+  <td>PASS — 119/119</td>
+</tr>
+<tr>
+  <td>HAWIYA <code>npm run check</code></td>
+  <td>PASS</td>
+</tr>
+<tr>
+  <td>HAWIYA <code>npm test</code></td>
+  <td>PASS — 10/10</td>
+</tr>
+<tr>
+  <td>Native integration harness <code>node --check</code></td>
+  <td>PASS</td>
+</tr>
+<tr>
+  <td>Android resource XML parse</td>
+  <td>PASS — 144/144</td>
+</tr>
+<tr>
+  <td>Kotlin source parser probe for updated <code>Net.kt</code></td>
+  <td>No Kotlin grammar/parse diagnostics; full type resolution not established</td>
+</tr>
+<tr>
+  <td>Android Gradle <code>:app:compileReleaseKotlin</code></td>
+  <td>BLOCKED before project configuration</td>
+</tr>
+<tr>
+  <td>APK</td>
+  <td>NOT BUILT / NOT INCLUDED</td>
+</tr>
+<tr>
+  <td>Live two-account Android–Web staging</td>
+  <td>NOT RUN</td>
+</tr>
+<tr>
+  <td>Physical-device resumable upload</td>
+  <td>NOT RUN</td>
+</tr>
+<tr>
+  <td>FCM real-device delivery</td>
+  <td>NOT RUN</td>
+</tr>
+<tr>
+  <td>LiveKit/SFU network/media QA</td>
+  <td>NOT RUN</td>
+</tr>
+</tbody>
+</table>
+<h2>Android build blocker</h2>
+<p>The Gradle wrapper attempted to download <code>https://services.gradle.org/distributions/gradle-8.13-bin.zip</code> and failed with:</p>
+<p><code>java.net.UnknownHostException: services.gradle.org</code></p>
+<p>This occurs before Gradle configures the project. It does not establish whether the app source compiles. Run the release compile in Android Studio or CI with Gradle 8.13 and dependencies available, then sign with the existing release keystore. Do not distribute an APK from this source package.</p>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMPLEMENTATION NOTES v2.7.9 · RKA Archive</title><link rel="stylesheet" href="/developers/dev.css"></head><body><div class="top"><div class="nav"><a class="brand" href="/"><span class="mark">RKA</span><span>R,K,A CHAT <span class="muted">/ DEVELOPERS</span></span></a><nav class="links"><a href="/developers/">Overview</a><a href="/developers/quickstart.html">Quick start</a><a href="/developers/api.html">API</a><a href="/developers/message-types.html">Message types</a><a href="/developers/ai-providers.html">AI providers</a><a href="/web/">Open chat</a></nav></div></div><header class="hero wrap"><div class="eyebrow">PROJECT ARCHIVE · .</div><h1>IMPLEMENTATION NOTES v2.7.9</h1></header><main class="wrap"><article class="panel markdown"><h1>Implementation notes — v2.7.9</h1>
+<h2>Why this is an implementation pass, not a “full proto” release</h2>
+<p>The source now has concrete runtime work for several gaps, but feature state is not equivalent to production readiness. A REST/WebSocket route, schema entry, or unit test alone cannot prove a working experience across Android, Web, backend, real push providers, media networks, or cryptographic lifecycle.</p>
+<h2>Internal versus public protocol</h2>
+<p>Public chat messages are user-authored content such as text, media, stories, polls, rich cards, or <code>story_reply</code>. Receipt batches, acknowledgements, typing/presence, call SDP/ICE, history/device sync, key distribution, and encrypted envelopes are authenticated system events. They must not be exposed as generic user-postable message types.</p>
+<h2>Next staging checks</h2>
+<ol>
+<li>Run two independent accounts on Android and Web; test typing start/stop, hidden last-seen/online, reconnect, and rate-limited typing.</li>
+<li>Post image/video/text stories for <code>everyone</code>, <code>contacts</code>, and <code>only_me</code>; verify view, like, reply, delete, expiry, and block behavior across clients.</li>
+<li>Pin/unpin and star/unstar messages as ordinary group members, admins, owners, and direct-chat members; verify state after reconnect and on a second device.</li>
+<li>Join an approval-only workspace, approve/reject from a manager, remove an active member, and verify all tabs lose access immediately.</li>
+<li>Configure FCM service account and device Firebase config; verify a real message/call/reminder push, preference changes, token rotation, revoked device, invalid token, transient provider failure, retry, and dead-job cleanup.</li>
+<li>Configure TURN with ephemeral credentials and test direct calls across Wi-Fi/mobile data, symmetric NAT, background/foreground, audio-only/video, and reconnect. Both native and REST/Web ICE endpoints now share the same credential policy. Test group SFU reconnect separately.</li>
+<li>Keep E2EE disabled as a production claim until a vetted protocol/library is integrated on each client and key lifecycle/recovery undergoes independent review.</li>
+<li>Select a licensed payment provider and implement checkout, signed webhook verification, idempotency, reconciliation, refunds, and abuse/authorization controls before treating invoice/order state as paid.</li>
+</ol>
+</article></main><footer class="footer"><div class="wrap"><span>R,K,A CHAT Developer Platform · API v1 · Message schema rka.chat.v2</span><span>Use only with user consent. Never publish bot tokens.</span></div></footer></body></html>
